@@ -1449,8 +1449,8 @@ Slika&nbsp;5.2: Število SNP-jev po kromosomih. Daljši kromosomi imajo več SNP
   B --&gt;|"--mind 0.8"| C["orel_1_mind80"]
   C --&gt;|"--geno 0.2"| D["orel_2_geno20"]
   D --&gt;|"--remove&lt;br&gt;(KING &gt; 0,354)"| E["orel_3_brez_podvojenih"]
-  E --&gt; F[("orel_qc")]
-  E --&gt;|"--maf 0.05"| G[("orel_qc_maf05")]
+  E --&gt; F[("orel_qc&lt;br&gt;raznolikost, ROH&lt;br&gt;(vaji 4 in 6)")]
+  E --&gt;|"--maf 0.05"| G[("orel_qc_maf05&lt;br&gt;struktura: PCA, ADMIXTURE&lt;br&gt;(vaja 5)")]
   classDef nabor fill:#1F5FA8,color:#fff,stroke:#123F75
   classDef korak fill:#FFE0B2,stroke:#F08705
   class F,G nabor
@@ -1461,6 +1461,12 @@ Slika&nbsp;5.2: Število SNP-jev po kromosomih. Daljši kromosomi imajo več SNP
 </div>
 </div>
 </div>
+<p>Vrstni red filtrov ni naključen:</p>
+<ol type="1">
+<li><strong>Najprej odstranimo napake</strong>: osebke in SNP-je z veliko manjkajočimi genotipi, nato podvojene vzorce.</li>
+<li><strong>Šele nato uporabimo filtre, ki temeljijo na frekvencah alelov</strong> (HWE, MAF). Frekvence so pravilne samo na očiščenih osebkih: podvojen vzorec bi iste genotipe štel dvakrat, vsak odstranjen osebek pa frekvence spremeni.</li>
+<li><strong>Na koncu se pot razcepi na dva nabora.</strong> Filter MAF ni popravek napak, ampak izbira glede na analizo. Uporabimo ga <strong>samo za analize strukture</strong> (PCA, ADMIXTURE), kjer redki aleli dodajo šum. Za analize <strong>raznolikosti</strong> (Ho, He, π, SFS) in <strong>ROH</strong> ga ne uporabimo: redki aleli so pravi polimorfizmi, zato bi z MAF filtrom raznolikost podcenili, ROH pa bi bili umetno daljši, ker bi odstranili prave heterozigote.</li>
+</ol>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
