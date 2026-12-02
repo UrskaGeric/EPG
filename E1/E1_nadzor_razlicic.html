@@ -1198,7 +1198,7 @@ c82b3ae Initial commit</code></pre>
 <h3 class="anchored" data-anchor-id="gitignore-česa-ne-nalagamo-na-github"><code>.gitignore</code>: česa ne nalagamo na GitHub</h3>
 <p>Datoteka <code>.gitignore</code> pove Gitu, katerih datotek naj ne spremlja. To je pri populacijski genomiki zelo pomembno:</p>
 <ul>
-<li>GitHub <strong>zavrne datoteke, večje od 100 MB</strong>. VCF datoteka z orli, s katero bomo delali, ima skoraj 600 MB.</li>
+<li>GitHub <strong>zavrne datoteke, večje od 100 MB</strong>. VCF datoteka z orli, s katero bomo delali, ima nestisnjena skoraj 600 MB, stisnjena (<code>.vcf.gz</code>) pa skoraj 100 MB.</li>
 <li>Podatki se med analizo ne spreminjajo in so že shranjeni drugje (npr. v repozitoriju Dryad ob članku). Na GitHub sodi <strong>koda</strong>, ki iz podatkov naredi rezultate.</li>
 <li>Vmesne datoteke (PLINK <code>.bed</code>, <code>.bim</code>, <code>.fam</code>, <code>.log</code> …) lahko kadar koli ponovno izračunate s svojo skripto.</li>
 </ul>

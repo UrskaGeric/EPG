@@ -1193,7 +1193,7 @@ c82b3ae Initial commit</code></pre>
 <h3 class="anchored" data-anchor-id="gitignore-what-we-do-not-upload-to-github"><code>.gitignore</code>: what we do not upload to GitHub</h3>
 <p>The <code>.gitignore</code> file tells Git which files not to track. This is very important in population genomics:</p>
 <ul>
-<li>GitHub <strong>rejects files larger than 100 MB</strong>. The eagle VCF file we will work with is almost 600 MB.</li>
+<li>GitHub <strong>rejects files larger than 100 MB</strong>. The eagle VCF file we will work with is almost 600 MB uncompressed and almost 100 MB compressed (<code>.vcf.gz</code>).</li>
 <li>The data do not change during the analysis and are already stored elsewhere (e.g.&nbsp;in the Dryad repository that accompanies the paper). GitHub is for the <strong>code</strong> that turns data into results.</li>
 <li>Intermediate files (PLINK <code>.bed</code>, <code>.bim</code>, <code>.fam</code>, <code>.log</code> …) can be recomputed at any time with your script.</li>
 </ul>
