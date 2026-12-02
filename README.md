@@ -24,7 +24,7 @@ V tem repozitoriju je spletna knjiga z navodili za vaje pri predmetu Evolucijska
 
 Podatki so preveliki, da bi bili med datotekami repozitorija. Najdete jih pod [**Releases**](https://github.com/UrskaGeric/EPG/releases) (desno na strani repozitorija):
 
-- [**E3_vaja3_podatki.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_vaja3_podatki.zip) (100 MB): `eagle.vcf.gz` (92 orlov belorepcev, 218.126 SNP-jev), metapodatki in imena kromosomov.
+- [**E3_vaja3_podatki.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_vaja3_podatki.zip) (100 MB): `eagle.vcf.gz` (92 orlov belorepcev, 218.126 variant, od tega 209.821 dvoalelnih SNP-jev), metapodatki in imena kromosomov.
 
 `git clone` in `git pull` teh podatkov **ne** preneseta. Kako jih uporabite, piše v vaji 3.
 
@@ -68,7 +68,7 @@ This repository contains the online book with instructions for the practicals of
 
 The data are too large to be among the repository files. You will find them under [**Releases**](https://github.com/UrskaGeric/EPG/releases) (on the right of the repository page):
 
-- [**E3_practical3_data.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_practical3_data.zip) (100 MB): `eagle.vcf.gz` (92 white-tailed eagles, 218,126 SNPs), metadata and chromosome names.
+- [**E3_practical3_data.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_practical3_data.zip) (100 MB): `eagle.vcf.gz` (92 white-tailed eagles, 218,126 variants, of which 209,821 are biallelic SNPs), metadata and chromosome names.
 
 `git clone` and `git pull` do **not** download these data. Practical 3 explains how to use them.
 
