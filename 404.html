@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<title>EPG: stran je premaknjena / page moved</title>
+<script>
+// Vsaka vaja ima eno mapo: E3_plink/E3_plink.html -> E3/E3_plink.html. Stare povezave preusmerimo.
+var posebni = {
+  "E2_plink": "E3/E3_plink.html",
+  "E2_plink_EN": "E3/E3_plink_EN.html",
+  "E0_orodja_1_linux": "E0/E0_orodja.html#sec-e0o-linux",
+  "E0_orodja_2_wsl": "E0/E0_orodja.html#sec-e0o-wsl-del",
+  "E0_orodja_3_docker": "E0/E0_orodja.html#sec-e0o-docker"
+};
+var m = location.pathname.match(/^(.*\/)((E\d)_\w+)\/\2\.html$/);
+if (m) {
+  var cilj = posebni[m[2]] || m[3] + "/" + m[2] + ".html";
+  if (cilj.indexOf("#") < 0) cilj += location.hash;
+  location.replace(m[1] + cilj);
+}
+</script>
+</head>
+<body>
+<p>Stran je premaknjena ali ne obstaja. / The page has moved or does not exist.</p>
+<p><a href="https://urskageric.github.io/EPG/">Domača stran / Home page</a></p>
+</body>
+</html>
