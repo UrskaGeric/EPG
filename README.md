@@ -16,7 +16,7 @@ V tem repozitoriju je spletna knjiga z navodili za vaje pri predmetu Evolucijska
 | 2 | [Modeli in simulacije v populacijski genetiki](https://urskageric.github.io/EPG/E2/E2_simulacije.html) | |
 | 3 | [SNP-podatki, kontrola kakovosti in priprava genotipov s PLINK-om](https://urskageric.github.io/EPG/E3/E3_plink.html) | |
 | 3 | [Dodatek: posebnosti historičnih vzorcev (stara DNA)](https://urskageric.github.io/EPG/E3/E3_stara_dna.html) | |
-| 4 | Genetska raznolikost | (kmalu) |
+| 4 | [Genetska raznolikost](https://urskageric.github.io/EPG/E4/E4_diversity_EN.html) | (angleška stran) |
 | 5 | Populacijska struktura in diferenciacija v prostoru | (kmalu) |
 | 6 | Sorodnost, inbriding, ROH in efektivna velikost | (kmalu) |
 
@@ -41,6 +41,7 @@ EPG/
 ├── E1/                  # vaja 1: Git in GitHub
 ├── E2/                  # vaja 2: modeli in simulacije
 ├── E3/                  # vaja 3: PLINK in kontrola kakovosti; stara DNA
+├── E4/                  # vaja 4: genetska raznolikost (angleška stran)
 ├── literatura/          # članki (PDF, prosto dostopni)
 ├── images/              # naslovnice knjig na strani Literatura
 ├── site_libs/           # tehnične datoteke knjige (meni, videz)
@@ -72,7 +73,7 @@ This repository contains the online book with instructions for the practicals of
 | 2 | [Population genetic models and simulations](https://urskageric.github.io/EPG/E2/E2_simulations_EN.html) | |
 | 3 | [SNP data, quality control and genotype preparation with PLINK](https://urskageric.github.io/EPG/E3/E3_plink_EN.html) | |
 | 3 | [Supplement: historical samples (ancient DNA)](https://urskageric.github.io/EPG/E3/E3_ancient_dna_EN.html) | |
-| 4 | Genetic diversity | (coming soon) |
+| 4 | [Genetic diversity](https://urskageric.github.io/EPG/E4/E4_diversity_EN.html) | |
 | 5 | Population structure and differentiation in space | (coming soon) |
 | 6 | Relatedness, inbreeding, ROH and effective size | (coming soon) |
 
@@ -97,6 +98,7 @@ EPG/
 ├── E1/                  # Practical 1: Git and GitHub
 ├── E2/                  # Practical 2: models and simulations
 ├── E3/                  # Practical 3: PLINK and quality control; ancient DNA
+├── E4/                  # Practical 4: genetic diversity
 ├── literatura/          # papers (PDF, open access)
 ├── images/              # book covers on the Literature page
 ├── site_libs/           # technical files of the book (menu, style)
