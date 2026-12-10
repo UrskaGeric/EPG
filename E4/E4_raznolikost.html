@@ -320,7 +320,6 @@ window.Quarto = {
   <li><a href="#območje-sprejemanja-zeleni-črti" id="toc-območje-sprejemanja-zeleni-črti" class="nav-link" data-scroll-target="#območje-sprejemanja-zeleni-črti">Območje sprejemanja: zeleni črti</a></li>
   <li><a href="#trikotni-grafi-po-populacijah" id="toc-trikotni-grafi-po-populacijah" class="nav-link" data-scroll-target="#trikotni-grafi-po-populacijah">Trikotni grafi po populacijah</a></li>
   <li><a href="#wahlundov-učinek-vsi-orli-skupaj" id="toc-wahlundov-učinek-vsi-orli-skupaj" class="nav-link" data-scroll-target="#wahlundov-učinek-vsi-orli-skupaj">Wahlundov učinek: vsi orli skupaj</a></li>
-  <li><a href="#toplotna-karta" id="toc-toplotna-karta" class="nav-link" data-scroll-target="#toplotna-karta">Toplotna karta</a></li>
   <li><a href="#sumljivi-snp-ji-presežek-heterozigotov-v-več-populacijah" id="toc-sumljivi-snp-ji-presežek-heterozigotov-v-več-populacijah" class="nav-link" data-scroll-target="#sumljivi-snp-ji-presežek-heterozigotov-v-več-populacijah">Sumljivi SNP-ji: presežek heterozigotov v več populacijah</a></li>
   </ul></li>
   <li><a href="#sec-e4-heterozigotnost" id="toc-sec-e4-heterozigotnost" class="nav-link" data-scroll-target="#sec-e4-heterozigotnost">Heterozigotnost in F<sub>IS</sub></a></li>
@@ -1078,81 +1077,19 @@ DK_Con DK_His ES_Con GL_Con GL_His IS_Con IS_His NO_Con NO_His TU_His
 </tr>
 </tbody>
 </table>
-<p>Kolikšen delež SNP-jev je v vsaki skupini <strong>monomorfen</strong> (redkejši alel je izginil, MAF = 0):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># za vsako skupino delež SNP-jev z MAF = 0</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>monomorfni <span class="ot">&lt;-</span> <span class="fu">summarise</span>(<span class="fu">group_by</span>(frek_skupine, popn),</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">osebki =</span> <span class="fu">max</span>(n),</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>                        <span class="at">delez_monomorfnih =</span> <span class="fu">mean</span>(maf <span class="sc">==</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice v našem vrstnem redu</span></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>monomorfni <span class="ot">&lt;-</span> monomorfni[<span class="fu">match</span>(skupine, monomorfni<span class="sc">$</span>popn), ]</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo tabelo</span></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(monomorfni, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">caption =</span> <span class="st">"Delež monomorfnih SNP-jev po skupinah (10.000 SNP-jev)."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Delež monomorfnih SNP-jev po skupinah (10.000 SNP-jev).</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">popn</th>
-<th style="text-align: right;">osebki</th>
-<th style="text-align: right;">delez_monomorfnih</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">IS_Con</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.57</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">GL_Con</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">0.54</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">GL_His</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">0.61</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">NO_Con</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">0.09</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">NO_His</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">0.17</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">DK_Con</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">0.15</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">DK_His</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">0.39</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frekvenca redkejšega alela na osi x, barva je država</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(frek_skupine, <span class="fu">aes</span>(<span class="at">x =</span> maf, <span class="at">fill =</span> drzava)) <span class="sc">+</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># histogram: razredi širine 0,025 od 0 do 0,5</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.025</span>), <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vsaka skupina na svoji plošči, v našem vrstnem redu (otoka, nato celina)</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> <span class="fu">factor</span>(popn, <span class="at">levels =</span> skupine), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legende</span></span>
-<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Frekvenca redkejšega alela"</span>, <span class="at">y =</span> <span class="st">"Število SNP-jev"</span>, <span class="at">fill =</span> <span class="st">"Država"</span>) <span class="sc">+</span></span>
-<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
-<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frekvenca redkejšega alela na osi x, barva je država</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(frek_skupine, <span class="fu">aes</span>(<span class="at">x =</span> maf, <span class="at">fill =</span> drzava)) <span class="sc">+</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># histogram: razredi širine 0,025 od 0 do 0,5</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.025</span>), <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vsaka skupina na svoji plošči, v našem vrstnem redu (otoka, nato celina)</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> <span class="fu">factor</span>(popn, <span class="at">levels =</span> skupine), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legende</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Frekvenca redkejšega alela"</span>, <span class="at">y =</span> <span class="st">"Število SNP-jev"</span>, <span class="at">fill =</span> <span class="st">"Država"</span>) <span class="sc">+</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-frekvence" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1309,8 +1246,8 @@ Slika&nbsp;7.1: Porazdelitev frekvence redkejšega alela po skupinah (10.000 SNP
 <h3 class="anchored" data-anchor-id="trikotni-grafi-po-populacijah">Trikotni grafi po populacijah</h3>
 <p>Funkcija <code>gl.report.hwe()</code> z argumentom <code>subset = "each"</code> za vsako populacijo testira HWE pri vsakem polimorfnem SNP-ju (eksaktni test, meja p &lt; 0,05) in nariše en graf. Da lahko današnje in muzejske vzorce primerjamo, jo poženemo posebej za vsako obdobje.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE in trikotni graf za vsako populacijo z današnjimi vzorci</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>hwe_danasnji <span class="ot">&lt;-</span> <span class="fu">gl.report.hwe</span>(orli_danasnji, <span class="at">subset =</span> <span class="st">"each"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE in trikotni graf za vsako populacijo z današnjimi vzorci</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>hwe_danasnji <span class="ot">&lt;-</span> <span class="fu">gl.report.hwe</span>(orli_danasnji, <span class="at">subset =</span> <span class="st">"each"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-hwe-danasnji" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1324,33 +1261,21 @@ Slika&nbsp;7.2: Današnji vzorci: trikotni grafi HWE po populacijah. Rožnati SN
 </div>
 </div>
 </div>
-<p>DK_His ima samo 4 osebke. <code>gl.report.hwe()</code> skupin z manj kot 5 osebki (<code>min_sample_size = 5</code>) ne testira, zato jo pri muzejskih vzorcih izpustimo.</p>
+<p>Muzejske skupine testiramo brez grafa. Imajo po 5–7 osebkov, pri tipičnem SNP-ju pa ima genotip le 5 od njih (manjkajoči podatki, vaja 3), zato bi bilo na grafu le nekaj točk na redki mreži. DK_His ima samo 4 osebke; <code>gl.report.hwe()</code> skupin z manj kot 5 osebki (<code>min_sample_size = 5</code>) ne testira, zato jo izpustimo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># muzejske skupine z vsaj 5 osebki</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>orli_muzejski_hwe <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli_muzejski, <span class="at">pop.list =</span> <span class="fu">c</span>(<span class="st">"GL_His"</span>, <span class="st">"NO_His"</span>), <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE in trikotni graf za vsako od njih</span></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>hwe_muzejski <span class="ot">&lt;-</span> <span class="fu">gl.report.hwe</span>(orli_muzejski_hwe, <span class="at">subset =</span> <span class="st">"each"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-e4-hwe-muzejski" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-e4-hwe-muzejski-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-hwe-muzejski-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Slika&nbsp;7.3: Muzejski vzorci (GL_His, NO_His): trikotni grafi HWE po populacijah. Rožnati SNP-ji značilno odstopajo od ravnovesja."><img src="E4_raznolikost_files/figure-html/fig-e4-hwe-muzejski-1.png" class="img-fluid figure-img" width="672"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-hwe-muzejski-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.3: Muzejski vzorci (GL_His, NO_His): trikotni grafi HWE po populacijah. Rožnati SNP-ji značilno odstopajo od ravnovesja.
-</figcaption>
-</figure>
-</div>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># muzejske skupine z vsaj 5 osebki</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>orli_muzejski_hwe <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli_muzejski, <span class="at">pop.list =</span> <span class="fu">c</span>(<span class="st">"GL_His"</span>, <span class="st">"NO_His"</span>), <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE za vsako od njih (plot.out = FALSE: grafa ne rišemo)</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>hwe_muzejski <span class="ot">&lt;-</span> <span class="fu">gl.report.hwe</span>(orli_muzejski_hwe, <span class="at">subset =</span> <span class="st">"each"</span>, <span class="at">plot.out =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Koliko SNP-jev značilno odstopa v vsaki populaciji:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obe tabeli značilnih SNP-jev zložimo eno pod drugo</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>hwe_populacije <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(hwe_danasnji, hwe_muzejski)</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># preštejemo značilne SNP-je po populacijah</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(hwe_populacije, Population)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obe tabeli značilnih SNP-jev zložimo eno pod drugo</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>hwe_populacije <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(hwe_danasnji, hwe_muzejski)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="co"># preštejemo značilne SNP-je po populacijah</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(hwe_populacije, Population)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1398,17 +1323,17 @@ Slika&nbsp;7.3: Muzejski vzorci (GL_His, NO_His): trikotni grafi HWE po populaci
 <li><strong>Rožnate točke ob spodnji stranici</strong> (AA–BB): SNP-ji s premalo heterozigotov. Možni vzroki so napake pri klicanju genotipov (heterozigot zaradi premajhne globine prebran kot homozigot), ničelni aleli ali pa le naključje.</li>
 <li><strong>Rožnate točke ob oglišču AB</strong>: SNP-ji, kjer so <strong>vsi</strong> ali skoraj vsi osebki heterozigoti. Pri pravem SNP-ju to ni verjetno. Navadno gre za <strong>podvojene regije</strong> (paralogi): odčitki dveh skoraj enakih kopij se poravnajo na isto mesto in so videti kot heterozigot.</li>
 </ul>
-<p><strong>Kako beremo grafe muzejskih vzorcev.</strong> Muzejske skupine imajo po 7 osebkov, pri tipičnem SNP-ju pa ima genotip le 5 od njih (manjkajoči podatki, vaja 3). Pri tako majhnem n je možnih le nekaj kombinacij genotipov, zato je točk malo in so na redki mreži, zelenih črt pa funkcija ne nariše. Rožnate točke ležijo le na spodnji stranici: to so SNP-ji brez heterozigotov, čeprav sta oba alela prisotna.</p>
+<p><strong>Muzejske skupine</strong> imajo v tabeli malo značilnih SNP-jev. To ne pomeni, da so v HWE: pri 5 genotipih je možnih le nekaj kombinacij, zato tudi veliko odstopanje redko doseže p &lt; 0,05 (majhna moč testa).</p>
 </section>
 <section id="wahlundov-učinek-vsi-orli-skupaj" class="level3">
 <h3 class="anchored" data-anchor-id="wahlundov-učinek-vsi-orli-skupaj">Wahlundov učinek: vsi orli skupaj</h3>
 <p>Z <code>subset = "all"</code> vse osebke obravnavamo kot <strong>eno</strong> populacijo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE in trikotni graf za vse orle skupaj</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>hwe_vsi <span class="ot">&lt;-</span> <span class="fu">gl.report.hwe</span>(orli10, <span class="at">subset =</span> <span class="st">"all"</span>)</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev značilno odstopa</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(hwe_vsi)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE in trikotni graf za vse orle skupaj</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>hwe_vsi <span class="ot">&lt;-</span> <span class="fu">gl.report.hwe</span>(orli10, <span class="at">subset =</span> <span class="st">"all"</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev značilno odstopa</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(hwe_vsi)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2501</code></pre>
 </div>
@@ -1416,40 +1341,16 @@ Slika&nbsp;7.3: Muzejski vzorci (GL_His, NO_His): trikotni grafi HWE po populaci
 <div id="fig-e4-hwe-vsi" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e4-hwe-vsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-hwe-vsi-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Slika&nbsp;7.4: Trikotni graf HWE za vse orle skupaj. Veliko SNP-jev leži pod parabolo (premalo heterozigotov)."><img src="E4_raznolikost_files/figure-html/fig-e4-hwe-vsi-1.png" class="img-fluid figure-img" width="480"></a>
+<a href="E4_raznolikost_files/figure-html/fig-e4-hwe-vsi-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Slika&nbsp;7.3: Trikotni graf HWE za vse orle skupaj. Veliko SNP-jev leži pod parabolo (premalo heterozigotov)."><img src="E4_raznolikost_files/figure-html/fig-e4-hwe-vsi-1.png" class="img-fluid figure-img" width="480"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-hwe-vsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.4: Trikotni graf HWE za vse orle skupaj. Veliko SNP-jev leži pod parabolo (premalo heterozigotov).
+Slika&nbsp;7.3: Trikotni graf HWE za vse orle skupaj. Veliko SNP-jev leži pod parabolo (premalo heterozigotov).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p><strong>Kako beremo graf.</strong> Rožnatih SNP-jev je zdaj veliko več (četrtina vseh) in večina leži <strong>pod</strong> parabolo, proti stranici AA–BB: heterozigotov je premalo. To je <strong>Wahlundov učinek</strong>, ki smo ga v vaji 2 simulirali (na De Finettijevem diagramu je združena točka ležala pod parabolo), v vaji 3 pa izmerili s PLINK-om: če združimo populacije z različnimi frekvencami alelov, dobimo primanjkljaj heterozigotov, čeprav je vsaka populacija zase v ravnovesju. Zato H<sub>o</sub>, H<sub>e</sub>, F<sub>IS</sub> in test HWE vedno računamo <strong>po populacijah</strong>.</p>
-</section>
-<section id="toplotna-karta" class="level3">
-<h3 class="anchored" data-anchor-id="toplotna-karta">Toplotna karta</h3>
-<p>Funkcija <code>gl.hwe.pop()</code> za vsak SNP in vsako populacijo pokaže, ali SNP značilno odstopa od ravnovesja. Tako vidimo, ali isti SNP odstopa v več populacijah. DK_His tudi tu izpustimo, ker je ne moremo testirati (manj kot 5 osebkov): njena vrstica bi bila prazna in bi napačno kazala, da noben SNP ne odstopa.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># vse skupine razen DK_His</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>orli_hwe <span class="ot">&lt;-</span> <span class="fu">gl.drop.pop</span>(orli10, <span class="at">pop.list =</span> <span class="st">"DK_His"</span>, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># toplotna karta odstopanj od HWE</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>hwe_karta <span class="ot">&lt;-</span> <span class="fu">gl.hwe.pop</span>(orli_hwe)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-e4-hwe-karta" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-e4-hwe-karta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-hwe-karta-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah z vsaj 5 osebki."><img src="E4_raznolikost_files/figure-html/fig-e4-hwe-karta-1.png" class="img-fluid figure-img" width="672"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-hwe-karta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah z vsaj 5 osebki.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Kako beremo graf.</strong> Vsaka vrstica je ena populacija, vsak navpičen stolpec en SNP. Rožnata črtica pomeni, da SNP v tej populaciji značilno odstopa od HWE, sivo pa, da ne odstopa. Naključna (lažno pozitivna) odstopanja so posamezne črtice: pri različnih SNP-jih v različnih populacijah. <strong>Sumljivi</strong> so stolpci, ki so rožnati v več populacijah hkrati: isti SNP odstopa povsod, kar kaže na tehnično napako in ne na biologijo. Na grafu je nekaj takih stolpcev, ki segajo skoraj čez vse vrstice.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1463,7 +1364,7 @@ Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah
 <ol type="1">
 <li>Poiščite na grafu IS_Con točko, ki leži pod parabolo, a je še zelena. Zakaj ni značilna?</li>
 <li>Zakaj je pas med zelenima črtama pri Islandiji ožji kot pri Norveški?</li>
-<li>Zakaj pri muzejskih skupinah skoraj ni rožnatih točk? Ali to pomeni, da so muzejski vzorci v HWE? Zakaj DK_His sploh ne testiramo?</li>
+<li>Zakaj je pri muzejskih skupinah tako malo značilnih SNP-jev? Ali to pomeni, da so muzejski vzorci v HWE? Zakaj DK_His sploh ne testiramo?</li>
 </ol>
 </div>
 </div>
@@ -1472,11 +1373,11 @@ Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah
 <h3 class="anchored" data-anchor-id="sumljivi-snp-ji-presežek-heterozigotov-v-več-populacijah">Sumljivi SNP-ji: presežek heterozigotov v več populacijah</h3>
 <p>Poglejmo, v koliko populacijah odstopa vsak SNP. Tabela <code>hwe_populacije</code> ima eno vrstico za vsak SNP, ki v neki populaciji značilno odstopa; stolpci <code>Hom_1</code>, <code>Het</code> in <code>Hom_2</code> so števila osebkov z genotipom AA, AB in BB, <code>N</code> je število osebkov z genotipom.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># v koliko populacijah odstopa vsak SNP</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>odstopanja <span class="ot">&lt;-</span> <span class="fu">count</span>(hwe_populacije, Locus)</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev odstopa v 1, 2, 3 ... populacijah</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(odstopanja, n)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># v koliko populacijah odstopa vsak SNP</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>odstopanja <span class="ot">&lt;-</span> <span class="fu">count</span>(hwe_populacije, Locus)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev odstopa v 1, 2, 3 ... populacijah</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(odstopanja, n)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1518,17 +1419,17 @@ Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah
 </div>
 <p>Odstopanje je lahko v dve smeri: <strong>premalo</strong> heterozigotov (pod parabolo) ali <strong>preveč</strong> (nad parabolo). Za vsak SNP izračunamo, koliko heterozigotov pričakujemo pri HWE (<span class="math inline">\(2pq \cdot N\)</span>), in to primerjamo z opaženim številom.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frekvenca alela iz števila genotipov: (2 × AA + AB) / (2 × N)</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> (<span class="dv">2</span> <span class="sc">*</span> hwe_populacije<span class="sc">$</span>Hom_1 <span class="sc">+</span> hwe_populacije<span class="sc">$</span>Het) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> hwe_populacije<span class="sc">$</span>N)</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># pričakovano število heterozigotov pri HWE</span></span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>hwe_populacije<span class="sc">$</span>Het_pricakovano <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> hwe_populacije<span class="sc">$</span>N</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a><span class="co"># TRUE, če je heterozigotov več, kot jih pričakujemo</span></span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>hwe_populacije<span class="sc">$</span>presezek <span class="ot">&lt;-</span> hwe_populacije<span class="sc">$</span>Het <span class="sc">&gt;</span> hwe_populacije<span class="sc">$</span>Het_pricakovano</span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko odstopanj je s presežkom in koliko s primanjkljajem heterozigotov</span></span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(hwe_populacije, presezek)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frekvenca alela iz števila genotipov: (2 × AA + AB) / (2 × N)</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> (<span class="dv">2</span> <span class="sc">*</span> hwe_populacije<span class="sc">$</span>Hom_1 <span class="sc">+</span> hwe_populacije<span class="sc">$</span>Het) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> hwe_populacije<span class="sc">$</span>N)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># pričakovano število heterozigotov pri HWE</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>hwe_populacije<span class="sc">$</span>Het_pricakovano <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> hwe_populacije<span class="sc">$</span>N</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="co"># TRUE, če je heterozigotov več, kot jih pričakujemo</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>hwe_populacije<span class="sc">$</span>presezek <span class="ot">&lt;-</span> hwe_populacije<span class="sc">$</span>Het <span class="sc">&gt;</span> hwe_populacije<span class="sc">$</span>Het_pricakovano</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko odstopanj je s presežkom in koliko s primanjkljajem heterozigotov</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(hwe_populacije, presezek)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1554,20 +1455,20 @@ Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah
 </div>
 <p>SNP-ji, ki imajo <strong>presežek</strong> heterozigotov v <strong>vsaj dveh</strong> populacijah:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># samo odstopanja s presežkom heterozigotov</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>presezki <span class="ot">&lt;-</span> <span class="fu">filter</span>(hwe_populacije, presezek)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="co"># v koliko populacijah ima vsak SNP presežek</span></span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>presezki_snp <span class="ot">&lt;-</span> <span class="fu">count</span>(presezki, Locus)</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a><span class="co"># imena SNP-jev s presežkom v vsaj dveh populacijah</span></span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>sumljivi <span class="ot">&lt;-</span> presezki_snp<span class="sc">$</span>Locus[presezki_snp<span class="sc">$</span>n <span class="sc">&gt;=</span> <span class="dv">2</span>]</span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(sumljivi)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># samo odstopanja s presežkom heterozigotov</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>presezki <span class="ot">&lt;-</span> <span class="fu">filter</span>(hwe_populacije, presezek)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># v koliko populacijah ima vsak SNP presežek</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>presezki_snp <span class="ot">&lt;-</span> <span class="fu">count</span>(presezki, Locus)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="co"># imena SNP-jev s presežkom v vsaj dveh populacijah</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>sumljivi <span class="ot">&lt;-</span> presezki_snp<span class="sc">$</span>Locus[presezki_snp<span class="sc">$</span>n <span class="sc">&gt;=</span> <span class="dv">2</span>]</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(sumljivi)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 62</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># genotipi treh takih SNP-jev po populacijah</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(<span class="fu">filter</span>(hwe_populacije, Locus <span class="sc">%in%</span> sumljivi[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]), Population, Locus, Hom_1, Het, Hom_2, N)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># genotipi treh takih SNP-jev po populacijah</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(<span class="fu">filter</span>(hwe_populacije, Locus <span class="sc">%in%</span> sumljivi[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]), Population, Locus, Hom_1, Het, Hom_2, N)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1683,17 +1584,17 @@ Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah
 </div>
 <p>Sumljive SNP-je odstranimo iz objekta <code>orli10</code>. Vse naslednje analize delamo na očiščenem naboru, zato na novo naredimo tudi objekta z današnjimi in muzejskimi vzorci.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># odstranimo sumljive SNP-je</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>orli10 <span class="ot">&lt;-</span> <span class="fu">gl.drop.loc</span>(orli10, <span class="at">loc.list =</span> sumljivi)</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev ostane</span></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nLoc</span>(orli10)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># odstranimo sumljive SNP-je</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>orli10 <span class="ot">&lt;-</span> <span class="fu">gl.drop.loc</span>(orli10, <span class="at">loc.list =</span> sumljivi)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev ostane</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nLoc</span>(orli10)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 9938</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># objekta z današnjimi in muzejskimi vzorci na novo, iz očiščenega nabora</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>orli_danasnji <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli10, <span class="at">pop.list =</span> skupine_danasnji, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>orli_muzejski <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli10, <span class="at">pop.list =</span> skupine_muzejski, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># objekta z današnjimi in muzejskimi vzorci na novo, iz očiščenega nabora</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>orli_danasnji <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli10, <span class="at">pop.list =</span> skupine_danasnji, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>orli_muzejski <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli10, <span class="at">pop.list =</span> skupine_muzejski, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1718,45 +1619,26 @@ Slika&nbsp;7.5: SNP-ji, ki značilno odstopajo od HWE (rožnato), po populacijah
 <h2 class="anchored" data-anchor-id="sec-e4-heterozigotnost">Heterozigotnost in F<sub>IS</sub></h2>
 <p>Funkcija <code>gl.report.heterozygosity()</code> za vsako populacijo izračuna povprečno opaženo (H<sub>o</sub>) in pričakovano heterozigotnost (H<sub>e</sub>) ter F<sub>IS</sub>. Najprej jo poženemo na vseh skupinah in rezultat shranimo za tabelo (grafa še ne rišemo):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost za vse skupine (grafa ne rišemo)</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>heterozigotnost <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli10, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost za vse skupine (grafa ne rišemo)</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>heterozigotnost <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli10, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Graf nariše funkcija sama. Da bodo današnji in muzejski vzorci jasno ločeni, ga narišemo dvakrat: enkrat za objekt <code>orli_danasnji</code>, enkrat za <code>orli_muzejski</code> (<a href="#sec-e4-izbor" class="quarto-xref"><span>Izbor SNP-jev in skupin</span></a>).</p>
+<p>Graf nariše funkcija sama. Narišemo ga za današnje vzorce (objekt <code>orli_danasnji</code>, <a href="#sec-e4-izbor" class="quarto-xref"><span>Izbor SNP-jev in skupin</span></a>); muzejske primerjamo kasneje (<a href="#sec-e4-casovno" class="quarto-xref"><span>Muzejski proti današnjim</span></a>).</p>
 <p>Vsaka skupina dobi barvo svoje države. dartR skupine uredi po abecedi (<code>popNames()</code>), zato barve vzamemo v tem vrstnem redu: država je prvi dve črki imena skupine.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># barve skupin po državah, v vrstnem redu popNames()</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>barve_danasnji <span class="ot">&lt;-</span> barve_drzav[<span class="fu">str_sub</span>(<span class="fu">popNames</span>(orli_danasnji), <span class="dv">1</span>, <span class="dv">2</span>)]</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co"># graf za današnje vzorce</span></span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (verbose = 1: pri verbose = 0 dartR grafa ne nariše; results: hide skrije izpis o poteku)</span></span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="fu">gl.report.heterozygosity</span>(orli_danasnji, <span class="at">plot.colors.pop =</span> barve_danasnji, <span class="at">verbose =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># barve skupin po državah, v vrstnem redu popNames()</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>barve_danasnji <span class="ot">&lt;-</span> barve_drzav[<span class="fu">str_sub</span>(<span class="fu">popNames</span>(orli_danasnji), <span class="dv">1</span>, <span class="dv">2</span>)]</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co"># graf za današnje vzorce</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (verbose = 1: pri verbose = 0 dartR grafa ne nariše; results: hide skrije izpis o poteku)</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="fu">gl.report.heterozygosity</span>(orli_danasnji, <span class="at">plot.colors.pop =</span> barve_danasnji, <span class="at">verbose =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-het-danasnji" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e4-het-danasnji-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-het-danasnji-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Slika&nbsp;7.6: Današnji vzorci: opažena heterozigotnost (Ho), nepristranska pričakovana heterozigotnost (uHe) in FIS po skupinah (dartR). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-het-danasnji-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E4_raznolikost_files/figure-html/fig-e4-het-danasnji-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Slika&nbsp;7.4: Današnji vzorci: opažena heterozigotnost (Ho), nepristranska pričakovana heterozigotnost (uHe) in FIS po skupinah (dartR). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-het-danasnji-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-het-danasnji-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.6: Današnji vzorci: opažena heterozigotnost (Ho), nepristranska pričakovana heterozigotnost (uHe) in FIS po skupinah (dartR). Barva je država.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># barve skupin po državah</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>barve_muzejski <span class="ot">&lt;-</span> barve_drzav[<span class="fu">str_sub</span>(<span class="fu">popNames</span>(orli_muzejski), <span class="dv">1</span>, <span class="dv">2</span>)]</span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co"># graf za muzejske vzorce</span></span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="fu">gl.report.heterozygosity</span>(orli_muzejski, <span class="at">plot.colors.pop =</span> barve_muzejski, <span class="at">verbose =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-e4-het-muzejski" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-e4-het-muzejski-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-het-muzejski-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Slika&nbsp;7.7: Muzejski vzorci: opažena heterozigotnost (Ho), nepristranska pričakovana heterozigotnost (uHe) in FIS po skupinah (dartR). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-het-muzejski-1.png" class="img-fluid figure-img" width="672"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-het-muzejski-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.7: Muzejski vzorci: opažena heterozigotnost (Ho), nepristranska pričakovana heterozigotnost (uHe) in FIS po skupinah (dartR). Barva je država.
+Slika&nbsp;7.4: Današnji vzorci: opažena heterozigotnost (Ho), nepristranska pričakovana heterozigotnost (uHe) in FIS po skupinah (dartR). Barva je država.
 </figcaption>
 </figure>
 </div>
@@ -1764,15 +1646,15 @@ Slika&nbsp;7.7: Muzejski vzorci: opažena heterozigotnost (Ho), nepristranska pr
 </div>
 <p>Tabela ima veliko stolpcev. Izpišemo najpomembnejše:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># izberemo stolpce, ki jih potrebujemo</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>het_tabela <span class="ot">&lt;-</span> <span class="fu">select</span>(heterozigotnost, pop, n.Ind, polyLoc, monoLoc, Ho, He, uHe, FIS)</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice uredimo v našem vrstnem redu (otoka, nato celina)</span></span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>het_tabela <span class="ot">&lt;-</span> het_tabela[skupine, ]</span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo tabelo</span></span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(het_tabela, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>),</span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Heterozigotnost po skupinah (9.938 SNP-jev brez paralogov)."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># izberemo stolpce, ki jih potrebujemo</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>het_tabela <span class="ot">&lt;-</span> <span class="fu">select</span>(heterozigotnost, pop, n.Ind, polyLoc, monoLoc, Ho, He, uHe, FIS)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice uredimo v našem vrstnem redu (otoka, nato celina)</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>het_tabela <span class="ot">&lt;-</span> het_tabela[skupine, ]</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo tabelo</span></span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(het_tabela, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>),</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Heterozigotnost po skupinah (9.938 SNP-jev brez paralogov)."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Heterozigotnost po skupinah (9.938 SNP-jev brez paralogov).</caption>
@@ -1902,7 +1784,7 @@ Slika&nbsp;7.7: Muzejski vzorci: opažena heterozigotnost (Ho), nepristranska pr
 </tbody>
 </table>
 <p>Vrednosti H<sub>o</sub> in H<sub>e</sub> so med 0 in 1, kjer 1 pomeni 100 % heterozigotnost. Vrednosti F<sub>IS</sub> so med −1 in 1. Pozitiven F<sub>IS</sub> pomeni, da je heterozigotov manj, kot pričakujemo pri naključnem parjenju (osebki v populaciji so si bolj sorodni). Negativen F<sub>IS</sub> pomeni, da je heterozigotov več, kot pričakujemo.</p>
-<p><strong>Kako beremo tabelo in grafa.</strong> Vsak graf ima tri dele: H<sub>o</sub>, uHe in F<sub>IS</sub>. Ob imenu skupine je zapisano povprečno število osebkov z genotipom (npr. <code>DK_His | 3</code>). Navpične črte so standardni odklon čez SNP-je: so dolge, ker je raznolikost med SNP-ji zelo različna (od 0 pri monomorfnih do 0,5). Otoški skupini (IS, GL) imata H<sub>e</sub> okoli 0,14–0,16, celinski (NO, DK) okoli 0,29–0,32, torej približno dvakrat več. Otoški populaciji imata tudi veliko več monomorfnih SNP-jev: na Islandiji je variabilnih manj kot polovica SNP-jev, na Norveškem več kot 90 %.</p>
+<p><strong>Kako beremo tabelo in graf.</strong> Graf ima tri dele: H<sub>o</sub>, uHe in F<sub>IS</sub>. Ob imenu skupine je zapisano povprečno število osebkov z genotipom. Navpične črte so standardni odklon čez SNP-je: so dolge, ker je raznolikost med SNP-ji zelo različna (od 0 pri monomorfnih do 0,5). Otoški skupini (IS, GL) imata H<sub>e</sub> okoli 0,14–0,16, celinski (NO, DK) okoli 0,29–0,32, torej približno dvakrat več. Otoški populaciji imata tudi veliko več monomorfnih SNP-jev: na Islandiji je variabilnih manj kot polovica SNP-jev, na Norveškem več kot 90 %.</p>
 <p><strong>He ali uHe?</strong> Pri majhnih skupinah je H<sub>e</sub> brez popravka <strong>podcenjena</strong>. Poglejte DK_His (4 osebki, pri mnogih SNP-jih še manj genotipov): H<sub>e</sub> je precej nižja od H<sub>o</sub>, uHe pa je skoraj enaka H<sub>o</sub>. Z He bi dobili umetno negativen F<sub>IS</sub>. Pri primerjavi skupin različnih velikosti zato uporabljamo <strong>uHe</strong>.</p>
 <p>V vsaki skupini sta H<sub>o</sub> in uHe skoraj enaki, zato je <strong>F<sub>IS</sub> blizu 0</strong>: znotraj populacij ni opaznega primanjkljaja heterozigotov. To se ujema s trikotnimi grafi po populacijah (<a href="#sec-e4-hwe" class="quarto-xref"><span>Hardy-Weinbergovo ravnovesje</span></a>), kjer je odstopajočih SNP-jev malo.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1926,41 +1808,41 @@ Slika&nbsp;7.7: Muzejski vzorci: opažena heterozigotnost (Ho), nepristranska pr
 <h2 class="anchored" data-anchor-id="sec-e4-inbriding">Heterozigotnost po osebkih</h2>
 <p>F<sub>IS</sub> je <strong>povprečje skupine</strong>. Pogledamo še, kako heterozigotni so posamezni orli. Funkcija <code>gl.report.heterozygosity()</code> z argumentom <code>method = "ind"</code> izračuna H<sub>o</sub> za vsak osebek: delež njegovih SNP-jev, pri katerih je heterozigot. Njenega grafa ne rišemo, ker so v njem vsi orli skupaj, brez skupin; narisali bomo svojega.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># opažena heterozigotnost za vsak osebek (grafa ne rišemo)</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>het_osebki <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli10, <span class="at">method =</span> <span class="st">"ind"</span>, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># opažena heterozigotnost za vsak osebek (grafa ne rišemo)</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>het_osebki <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli10, <span class="at">method =</span> <span class="st">"ind"</span>, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Iz tega naredimo tabelo osebkov in vsakemu dodamo skupino in državo:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela osebkov: ime in Ho</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>het_ind <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">osebek =</span> het_osebki<span class="sc">$</span>ind.name, <span class="at">Ho =</span> het_osebki<span class="sc">$</span>Ho)</span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="co"># skupina vsakega osebka (poiščemo ga po imenu v objektu orli10)</span></span>
-<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>het_ind<span class="sc">$</span>skupina <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="fu">pop</span>(orli10))[<span class="fu">match</span>(het_ind<span class="sc">$</span>osebek, <span class="fu">indNames</span>(orli10))]</span>
-<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a><span class="co"># država je prvi dve črki imena skupine</span></span>
-<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>het_ind<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(het_ind<span class="sc">$</span>skupina, <span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela osebkov: ime in Ho</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>het_ind <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">osebek =</span> het_osebki<span class="sc">$</span>ind.name, <span class="at">Ho =</span> het_osebki<span class="sc">$</span>Ho)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co"># skupina vsakega osebka (poiščemo ga po imenu v objektu orli10)</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>het_ind<span class="sc">$</span>skupina <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="fu">pop</span>(orli10))[<span class="fu">match</span>(het_ind<span class="sc">$</span>osebek, <span class="fu">indNames</span>(orli10))]</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="co"># država je prvi dve črki imena skupine</span></span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>het_ind<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(het_ind<span class="sc">$</span>skupina, <span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ho osebka na osi x, barva je država</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(het_ind, <span class="fu">aes</span>(<span class="at">x =</span> Ho, <span class="at">fill =</span> drzava)) <span class="sc">+</span></span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># histogram: razredi širine 0,01</span></span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.01</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
-<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
-<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># število orlov je celo število: oznake na osi y samo pri 0, 2, 4 ...</span></span>
-<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legende</span></span>
-<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Opažena heterozigotnost osebka (Ho)"</span>, <span class="at">y =</span> <span class="st">"Število orlov"</span>, <span class="at">fill =</span> <span class="st">"Država"</span>) <span class="sc">+</span></span>
-<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
-<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ho osebka na osi x, barva je država</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(het_ind, <span class="fu">aes</span>(<span class="at">x =</span> Ho, <span class="at">fill =</span> drzava)) <span class="sc">+</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># histogram: razredi širine 0,01</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.01</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># število orlov je celo število: oznake na osi y samo pri 0, 2, 4 ...</span></span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legende</span></span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Opažena heterozigotnost osebka (Ho)"</span>, <span class="at">y =</span> <span class="st">"Število orlov"</span>, <span class="at">fill =</span> <span class="st">"Država"</span>) <span class="sc">+</span></span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-inbriding" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e4-inbriding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-inbriding-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Slika&nbsp;7.8: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko orlov ima Ho v tem razredu (širina 0,01). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-inbriding-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E4_raznolikost_files/figure-html/fig-e4-inbriding-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Slika&nbsp;7.5: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko orlov ima Ho v tem razredu (širina 0,01). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-inbriding-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-inbriding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.8: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko orlov ima H<sub>o</sub> v tem razredu (širina 0,01). Barva je država.
+Slika&nbsp;7.5: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko orlov ima H<sub>o</sub> v tem razredu (širina 0,01). Barva je država.
 </figcaption>
 </figure>
 </div>
@@ -2023,33 +1905,33 @@ Slika&nbsp;7.8: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko o
 <h3 class="anchored" data-anchor-id="isti-snp-ji-z-filtrom-maf">Isti SNP-ji z filtrom MAF</h3>
 <p>Nabor <code>orel_qc_maf05</code> ima iste osebke in iste genotipe kot <code>orel_qc</code>, le brez SNP-jev z MAF &lt; 0,05. Zato ga ni treba znova uvažati: iz datoteke <code>.bim</code> nabora <code>orel_qc_maf05</code> preberemo imena SNP-jev, ki so filter prestali, in v našem podvzorcu obdržimo samo te.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># preberemo .bim nabora z MAF ≥ 0,05 (ena vrstica = en SNP); vse stolpce beremo kot besedilo</span></span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>bim_maf <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="fu">file.path</span>(nabori, <span class="st">"orel_qc_maf05.bim"</span>), <span class="at">col_names =</span> <span class="cn">FALSE</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">"c"</span>))</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># drugi stolpec so imena SNP-jev (kromosom:položaj)</span></span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(bim_maf<span class="sc">$</span>X2)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># preberemo .bim nabora z MAF ≥ 0,05 (ena vrstica = en SNP); vse stolpce beremo kot besedilo</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>bim_maf <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="fu">file.path</span>(nabori, <span class="st">"orel_qc_maf05.bim"</span>), <span class="at">col_names =</span> <span class="cn">FALSE</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">"c"</span>))</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="co"># drugi stolpec so imena SNP-jev (kromosom:položaj)</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(bim_maf<span class="sc">$</span>X2)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "1:33303"  "1:125059" "1:175633" "1:187184" "1:196492" "1:221431"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev ima nabor z MAF ≥ 0,05</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(bim_maf)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko SNP-jev ima nabor z MAF ≥ 0,05</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(bim_maf)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 184192</code></pre>
 </div>
 </div>
 <p>Imena SNP-jev v dartR imajo na koncu še alel, npr. <code>3:41430836_A</code>. Pripono odstranimo, da se imena ujemajo z <code>.bim</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># imena SNP-jev brez pripone _alel (npr. 3:41430836_A -&gt; 3:41430836)</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>imena_snp <span class="ot">&lt;-</span> <span class="fu">str_remove</span>(<span class="fu">locNames</span>(orli10), <span class="st">"_[^_]+$"</span>)</span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="co"># TRUE za SNP-je, ki so tudi v naboru z MAF ≥ 0,05</span></span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>v_maf <span class="ot">&lt;-</span> imena_snp <span class="sc">%in%</span> bim_maf<span class="sc">$</span>X2</span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo te SNP-je</span></span>
-<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>orli10_maf <span class="ot">&lt;-</span> <span class="fu">gl.keep.loc</span>(orli10, <span class="at">loc.list =</span> <span class="fu">locNames</span>(orli10)[v_maf])</span>
-<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko od 9.938 SNP-jev je ostalo</span></span>
-<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a><span class="fu">nLoc</span>(orli10_maf)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># imena SNP-jev brez pripone _alel (npr. 3:41430836_A -&gt; 3:41430836)</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>imena_snp <span class="ot">&lt;-</span> <span class="fu">str_remove</span>(<span class="fu">locNames</span>(orli10), <span class="st">"_[^_]+$"</span>)</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co"># TRUE za SNP-je, ki so tudi v naboru z MAF ≥ 0,05</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>v_maf <span class="ot">&lt;-</span> imena_snp <span class="sc">%in%</span> bim_maf<span class="sc">$</span>X2</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo te SNP-je</span></span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>orli10_maf <span class="ot">&lt;-</span> <span class="fu">gl.keep.loc</span>(orli10, <span class="at">loc.list =</span> <span class="fu">locNames</span>(orli10)[v_maf])</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a><span class="co"># koliko od 9.938 SNP-jev je ostalo</span></span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a><span class="fu">nLoc</span>(orli10_maf)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8786</code></pre>
 </div>
@@ -2058,34 +1940,34 @@ Slika&nbsp;7.8: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko o
 <section id="primerjava" class="level3">
 <h3 class="anchored" data-anchor-id="primerjava">Primerjava</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost na naboru s filtrom MAF (grafa ne rišemo)</span></span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>het_maf <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli10_maf, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice v našem vrstnem redu</span></span>
-<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>het_maf <span class="ot">&lt;-</span> het_maf[skupine, ]</span>
-<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela: vsaka vrstica je ena skupina, brez filtra MAF in z njim</span></span>
-<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>filtri <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">skupina =</span> skupine,</span>
-<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># opažena heterozigotnost</span></span>
-<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Ho_brez =</span> het_tabela<span class="sc">$</span>Ho,</span>
-<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Ho_maf =</span> het_maf<span class="sc">$</span>Ho,</span>
-<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># nepristranska pričakovana heterozigotnost</span></span>
-<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a>                 <span class="at">uHe_brez =</span> het_tabela<span class="sc">$</span>uHe,</span>
-<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>                 <span class="at">uHe_maf =</span> het_maf<span class="sc">$</span>uHe,</span>
-<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># koeficient FIS</span></span>
-<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">FIS_brez =</span> het_tabela<span class="sc">$</span>FIS,</span>
-<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a>                 <span class="at">FIS_maf =</span> het_maf<span class="sc">$</span>FIS,</span>
-<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># vsota uHe čez vse SNP-je = povprečje × število SNP-jev</span></span>
-<span id="cb62-19"><a href="#cb62-19" aria-hidden="true" tabindex="-1"></a>                 <span class="at">vsota_brez =</span> het_tabela<span class="sc">$</span>uHe <span class="sc">*</span> <span class="fu">nLoc</span>(orli10),</span>
-<span id="cb62-20"><a href="#cb62-20" aria-hidden="true" tabindex="-1"></a>                 <span class="at">vsota_maf =</span> het_maf<span class="sc">$</span>uHe <span class="sc">*</span> <span class="fu">nLoc</span>(orli10_maf))</span>
-<span id="cb62-21"><a href="#cb62-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-22"><a href="#cb62-22" aria-hidden="true" tabindex="-1"></a><span class="co"># sprememba povprečne uHe in vsote v odstotkih</span></span>
-<span id="cb62-23"><a href="#cb62-23" aria-hidden="true" tabindex="-1"></a>filtri<span class="sc">$</span>uHe_sprememba <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (filtri<span class="sc">$</span>uHe_maf <span class="sc">/</span> filtri<span class="sc">$</span>uHe_brez <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb62-24"><a href="#cb62-24" aria-hidden="true" tabindex="-1"></a>filtri<span class="sc">$</span>vsota_sprememba <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (filtri<span class="sc">$</span>vsota_maf <span class="sc">/</span> filtri<span class="sc">$</span>vsota_brez <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb62-25"><a href="#cb62-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb62-26"><a href="#cb62-26" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo tabelo</span></span>
-<span id="cb62-27"><a href="#cb62-27" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(filtri, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">big.mark =</span> <span class="st">"."</span>),</span>
-<span id="cb62-28"><a href="#cb62-28" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Ho, uHe in FIS brez filtra MAF (orel_qc) in z njim (orel_qc_maf05); vsota uHe čez SNP-je; sprememba v %."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost na naboru s filtrom MAF (grafa ne rišemo)</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>het_maf <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli10_maf, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice v našem vrstnem redu</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>het_maf <span class="ot">&lt;-</span> het_maf[skupine, ]</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela: vsaka vrstica je ena skupina, brez filtra MAF in z njim</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>filtri <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">skupina =</span> skupine,</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># opažena heterozigotnost</span></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Ho_brez =</span> het_tabela<span class="sc">$</span>Ho,</span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Ho_maf =</span> het_maf<span class="sc">$</span>Ho,</span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># nepristranska pričakovana heterozigotnost</span></span>
+<span id="cb59-13"><a href="#cb59-13" aria-hidden="true" tabindex="-1"></a>                 <span class="at">uHe_brez =</span> het_tabela<span class="sc">$</span>uHe,</span>
+<span id="cb59-14"><a href="#cb59-14" aria-hidden="true" tabindex="-1"></a>                 <span class="at">uHe_maf =</span> het_maf<span class="sc">$</span>uHe,</span>
+<span id="cb59-15"><a href="#cb59-15" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># koeficient FIS</span></span>
+<span id="cb59-16"><a href="#cb59-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">FIS_brez =</span> het_tabela<span class="sc">$</span>FIS,</span>
+<span id="cb59-17"><a href="#cb59-17" aria-hidden="true" tabindex="-1"></a>                 <span class="at">FIS_maf =</span> het_maf<span class="sc">$</span>FIS,</span>
+<span id="cb59-18"><a href="#cb59-18" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># vsota uHe čez vse SNP-je = povprečje × število SNP-jev</span></span>
+<span id="cb59-19"><a href="#cb59-19" aria-hidden="true" tabindex="-1"></a>                 <span class="at">vsota_brez =</span> het_tabela<span class="sc">$</span>uHe <span class="sc">*</span> <span class="fu">nLoc</span>(orli10),</span>
+<span id="cb59-20"><a href="#cb59-20" aria-hidden="true" tabindex="-1"></a>                 <span class="at">vsota_maf =</span> het_maf<span class="sc">$</span>uHe <span class="sc">*</span> <span class="fu">nLoc</span>(orli10_maf))</span>
+<span id="cb59-21"><a href="#cb59-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-22"><a href="#cb59-22" aria-hidden="true" tabindex="-1"></a><span class="co"># sprememba povprečne uHe in vsote v odstotkih</span></span>
+<span id="cb59-23"><a href="#cb59-23" aria-hidden="true" tabindex="-1"></a>filtri<span class="sc">$</span>uHe_sprememba <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (filtri<span class="sc">$</span>uHe_maf <span class="sc">/</span> filtri<span class="sc">$</span>uHe_brez <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb59-24"><a href="#cb59-24" aria-hidden="true" tabindex="-1"></a>filtri<span class="sc">$</span>vsota_sprememba <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (filtri<span class="sc">$</span>vsota_maf <span class="sc">/</span> filtri<span class="sc">$</span>vsota_brez <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb59-25"><a href="#cb59-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-26"><a href="#cb59-26" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo tabelo</span></span>
+<span id="cb59-27"><a href="#cb59-27" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(filtri, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">big.mark =</span> <span class="st">"."</span>),</span>
+<span id="cb59-28"><a href="#cb59-28" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Ho, uHe in FIS brez filtra MAF (orel_qc) in z njim (orel_qc_maf05); vsota uHe čez SNP-je; sprememba v %."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Ho, uHe in FIS brez filtra MAF (orel_qc) in z njim (orel_qc_maf05); vsota uHe čez SNP-je; sprememba v %.</caption>
@@ -2215,45 +2097,45 @@ Slika&nbsp;7.8: Opažena heterozigotnost po osebkih. Vsak stolpec pove, koliko o
 </div>
 <p>Za graf potrebujemo tabelo, kjer je vsaka vrednost v svoji vrstici: skupina, nabor, mera in vrednost.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7 skupin × 2 nabora × 2 meri = 28 vrstic</span></span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>filtri_graf <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena skupin ponovimo 4-krat</span></span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skupina =</span> <span class="fu">rep</span>(skupine, <span class="at">times =</span> <span class="dv">4</span>),</span>
-<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># nabor: najprej 7 vrstic brez filtra, nato 7 s filtrom; vse skupaj dvakrat (za obe meri)</span></span>
-<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">nabor =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"orel_qc"</span>, <span class="st">"orel_qc_maf05"</span>, <span class="st">"orel_qc"</span>, <span class="st">"orel_qc_maf05"</span>), <span class="at">each =</span> <span class="dv">7</span>),</span>
-<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># mera: prvih 14 vrstic povprečje, drugih 14 vsota</span></span>
-<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">mera =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Povprečna uHe na SNP"</span>, <span class="st">"Vsota uHe čez SNP-je"</span>), <span class="at">each =</span> <span class="dv">14</span>),</span>
-<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vrednosti v istem vrstnem redu</span></span>
-<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">vrednost =</span> <span class="fu">c</span>(filtri<span class="sc">$</span>uHe_brez, filtri<span class="sc">$</span>uHe_maf, filtri<span class="sc">$</span>vsota_brez, filtri<span class="sc">$</span>vsota_maf))</span>
-<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="co"># država je prvi dve črki imena skupine</span></span>
-<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a>filtri_graf<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(filtri_graf<span class="sc">$</span>skupina, <span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7 skupin × 2 nabora × 2 meri = 28 vrstic</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>filtri_graf <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena skupin ponovimo 4-krat</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skupina =</span> <span class="fu">rep</span>(skupine, <span class="at">times =</span> <span class="dv">4</span>),</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># nabor: najprej 7 vrstic brez filtra, nato 7 s filtrom; vse skupaj dvakrat (za obe meri)</span></span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">nabor =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"orel_qc"</span>, <span class="st">"orel_qc_maf05"</span>, <span class="st">"orel_qc"</span>, <span class="st">"orel_qc_maf05"</span>), <span class="at">each =</span> <span class="dv">7</span>),</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># mera: prvih 14 vrstic povprečje, drugih 14 vsota</span></span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">mera =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Povprečna uHe na SNP"</span>, <span class="st">"Vsota uHe čez SNP-je"</span>), <span class="at">each =</span> <span class="dv">14</span>),</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vrednosti v istem vrstnem redu</span></span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">vrednost =</span> <span class="fu">c</span>(filtri<span class="sc">$</span>uHe_brez, filtri<span class="sc">$</span>uHe_maf, filtri<span class="sc">$</span>vsota_brez, filtri<span class="sc">$</span>vsota_maf))</span>
+<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-12"><a href="#cb60-12" aria-hidden="true" tabindex="-1"></a><span class="co"># država je prvi dve črki imena skupine</span></span>
+<span id="cb60-13"><a href="#cb60-13" aria-hidden="true" tabindex="-1"></a>filtri_graf<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(filtri_graf<span class="sc">$</span>skupina, <span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># skupina na osi x, vrednost na osi y; barva je država, svetlost nabor</span></span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(filtri_graf, <span class="fu">aes</span>(<span class="at">x =</span> skupina, <span class="at">y =</span> vrednost, <span class="at">fill =</span> drzava, <span class="at">alpha =</span> nabor)) <span class="sc">+</span></span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># stolpca za oba nabora drug ob drugem</span></span>
-<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># zgoraj povprečje, spodaj vsota; vsak graf ima svojo os y</span></span>
-<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> mera, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vrstni red skupin na osi x</span></span>
-<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">limits =</span> skupine) <span class="sc">+</span></span>
-<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
-<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
-<span id="cb64-11"><a href="#cb64-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># nabor brez filtra temen, nabor s filtrom svetel</span></span>
-<span id="cb64-12"><a href="#cb64-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_alpha_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">orel_qc =</span> <span class="dv">1</span>, <span class="at">orel_qc_maf05 =</span> <span class="fl">0.4</span>)) <span class="sc">+</span></span>
-<span id="cb64-13"><a href="#cb64-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legend</span></span>
-<span id="cb64-14"><a href="#cb64-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"Država"</span>, <span class="at">alpha =</span> <span class="st">"Nabor"</span>) <span class="sc">+</span></span>
-<span id="cb64-15"><a href="#cb64-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
-<span id="cb64-16"><a href="#cb64-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># skupina na osi x, vrednost na osi y; barva je država, svetlost nabor</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(filtri_graf, <span class="fu">aes</span>(<span class="at">x =</span> skupina, <span class="at">y =</span> vrednost, <span class="at">fill =</span> drzava, <span class="at">alpha =</span> nabor)) <span class="sc">+</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># stolpca za oba nabora drug ob drugem</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># zgoraj povprečje, spodaj vsota; vsak graf ima svojo os y</span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> mera, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vrstni red skupin na osi x</span></span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">limits =</span> skupine) <span class="sc">+</span></span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># nabor brez filtra temen, nabor s filtrom svetel</span></span>
+<span id="cb61-12"><a href="#cb61-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_alpha_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">orel_qc =</span> <span class="dv">1</span>, <span class="at">orel_qc_maf05 =</span> <span class="fl">0.4</span>)) <span class="sc">+</span></span>
+<span id="cb61-13"><a href="#cb61-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legend</span></span>
+<span id="cb61-14"><a href="#cb61-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"Država"</span>, <span class="at">alpha =</span> <span class="st">"Nabor"</span>) <span class="sc">+</span></span>
+<span id="cb61-15"><a href="#cb61-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
+<span id="cb61-16"><a href="#cb61-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-filtri" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e4-filtri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-filtri-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Slika&nbsp;7.9: Povprečna uHe na SNP (zgoraj) in vsota uHe čez SNP-je (spodaj) brez filtra MAF (temni stolpci) in z njim (svetli stolpci). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-filtri-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E4_raznolikost_files/figure-html/fig-e4-filtri-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Slika&nbsp;7.6: Povprečna uHe na SNP (zgoraj) in vsota uHe čez SNP-je (spodaj) brez filtra MAF (temni stolpci) in z njim (svetli stolpci). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-filtri-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-filtri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.9: Povprečna uHe na SNP (zgoraj) in vsota uHe čez SNP-je (spodaj) brez filtra MAF (temni stolpci) in z njim (svetli stolpci). Barva je država.
+Slika&nbsp;7.6: Povprečna uHe na SNP (zgoraj) in vsota uHe čez SNP-je (spodaj) brez filtra MAF (temni stolpci) in z njim (svetli stolpci). Barva je država.
 </figcaption>
 </figure>
 </div>
@@ -2291,17 +2173,17 @@ Slika&nbsp;7.9: Povprečna uHe na SNP (zgoraj) in vsota uHe čez SNP-je (spodaj)
 <p>Na SNP-ju najdemo 1 alel (SNP je v skupini monomorfen) ali 2 alela (polimorfen). Povprečno število alelov na SNP je zato <strong>1 + delež polimorfnih SNP-jev</strong>. Iz tabele heterozigotnosti (<code>polyLoc</code>) bi ga lahko izračunali takoj, a bi bila primerjava nepoštena: v večjem vzorcu najdemo več redkih alelov. Islandija ima 25 osebkov, DK_His samo 4.</p>
 <p>Z <strong>rarefakcijo</strong> vse skupine izenačimo na velikost najmanjše: iz vsake skupine <strong>naključno izberemo 4 osebke</strong> in šele nato preštejemo polimorfne SNP-je.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela osebkov in njihovih skupin</span></span>
-<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>osebki <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">iid =</span> <span class="fu">indNames</span>(orli10), <span class="at">skupina =</span> <span class="fu">as.character</span>(<span class="fu">pop</span>(orli10)))</span>
-<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a><span class="co"># začetek generatorja naključnih števil</span></span>
-<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a><span class="co"># iz vsake skupine naključno izberemo 4 osebke</span></span>
-<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a>izbrani <span class="ot">&lt;-</span> <span class="fu">slice_sample</span>(<span class="fu">group_by</span>(osebki, skupina), <span class="at">n =</span> <span class="dv">4</span>)</span>
-<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb65-10"><a href="#cb65-10" aria-hidden="true" tabindex="-1"></a><span class="co"># preverimo: 7 skupin × 4 osebki</span></span>
-<span id="cb65-11"><a href="#cb65-11" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(izbrani, skupina)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela osebkov in njihovih skupin</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>osebki <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">iid =</span> <span class="fu">indNames</span>(orli10), <span class="at">skupina =</span> <span class="fu">as.character</span>(<span class="fu">pop</span>(orli10)))</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="co"># začetek generatorja naključnih števil</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a><span class="co"># iz vsake skupine naključno izberemo 4 osebke</span></span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>izbrani <span class="ot">&lt;-</span> <span class="fu">slice_sample</span>(<span class="fu">group_by</span>(osebki, skupina), <span class="at">n =</span> <span class="dv">4</span>)</span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a><span class="co"># preverimo: 7 skupin × 4 osebki</span></span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(izbrani, skupina)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -2346,97 +2228,44 @@ Slika&nbsp;7.9: Povprečna uHe na SNP (zgoraj) in vsota uHe čez SNP-je (spodaj)
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo izbrane osebke</span></span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>orli_4 <span class="ot">&lt;-</span> <span class="fu">gl.keep.ind</span>(orli10, <span class="at">ind.list =</span> izbrani<span class="sc">$</span>iid, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost na enako velikih skupinah (grafa ne rišemo)</span></span>
-<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>het_4 <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli_4, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a><span class="co"># bogastvo alelov: 1 + delež polimorfnih SNP-jev</span></span>
-<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a>het_4<span class="sc">$</span>bogastvo_alelov <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> het_4<span class="sc">$</span>polyLoc <span class="sc">/</span> het_4<span class="sc">$</span>n.Loc</span>
-<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice v našem vrstnem redu</span></span>
-<span id="cb66-11"><a href="#cb66-11" aria-hidden="true" tabindex="-1"></a>bogastvo <span class="ot">&lt;-</span> het_4[skupine, <span class="fu">c</span>(<span class="st">"pop"</span>, <span class="st">"polyLoc"</span>, <span class="st">"bogastvo_alelov"</span>)]</span>
-<span id="cb66-12"><a href="#cb66-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-13"><a href="#cb66-13" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo tabelo</span></span>
-<span id="cb66-14"><a href="#cb66-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(bogastvo, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>),</span>
-<span id="cb66-15"><a href="#cb66-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Bogastvo alelov pri 4 naključno izbranih osebkih iz vsake skupine (9.938 SNP-jev brez paralogov)."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Bogastvo alelov pri 4 naključno izbranih osebkih iz vsake skupine (9.938 SNP-jev brez paralogov).</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">pop</th>
-<th style="text-align: right;">polyLoc</th>
-<th style="text-align: right;">bogastvo_alelov</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">IS_Con</td>
-<td style="text-align: right;">3149</td>
-<td style="text-align: right;">1,317</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">GL_Con</td>
-<td style="text-align: right;">3706</td>
-<td style="text-align: right;">1,373</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">GL_His</td>
-<td style="text-align: right;">3162</td>
-<td style="text-align: right;">1,333</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">NO_Con</td>
-<td style="text-align: right;">7024</td>
-<td style="text-align: right;">1,707</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">NO_His</td>
-<td style="text-align: right;">6969</td>
-<td style="text-align: right;">1,702</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">DK_Con</td>
-<td style="text-align: right;">6996</td>
-<td style="text-align: right;">1,704</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">DK_His</td>
-<td style="text-align: right;">6003</td>
-<td style="text-align: right;">1,604</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo izbrane osebke</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>orli_4 <span class="ot">&lt;-</span> <span class="fu">gl.keep.ind</span>(orli10, <span class="at">ind.list =</span> izbrani<span class="sc">$</span>iid, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost na enako velikih skupinah (grafa ne rišemo)</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>het_4 <span class="ot">&lt;-</span> <span class="fu">gl.report.heterozygosity</span>(orli_4, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="co"># bogastvo alelov: 1 + delež polimorfnih SNP-jev</span></span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>het_4<span class="sc">$</span>bogastvo_alelov <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> het_4<span class="sc">$</span>polyLoc <span class="sc">/</span> het_4<span class="sc">$</span>n.Loc</span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="co"># vrstice v našem vrstnem redu (vrednosti so v grafu spodaj in v tabeli v @sec-e4-casovno)</span></span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a>bogastvo <span class="ot">&lt;-</span> het_4[skupine, <span class="fu">c</span>(<span class="st">"pop"</span>, <span class="st">"polyLoc"</span>, <span class="st">"bogastvo_alelov"</span>)]</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co"># država je prvi dve črki imena skupine</span></span>
-<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>bogastvo<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(bogastvo<span class="sc">$</span>pop, <span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a><span class="co"># skupina na osi x, bogastvo alelov na osi y, barva po državi</span></span>
-<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bogastvo, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> bogastvo_alelov, <span class="at">fill =</span> drzava)) <span class="sc">+</span></span>
-<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># en stolpec za vsako skupino</span></span>
-<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vrstni red skupin na osi x</span></span>
-<span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">limits =</span> skupine) <span class="sc">+</span></span>
-<span id="cb67-10"><a href="#cb67-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
-<span id="cb67-11"><a href="#cb67-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
-<span id="cb67-12"><a href="#cb67-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># os y začnemo pri 1 (najmanjša možna vrednost: en alel)</span></span>
-<span id="cb67-13"><a href="#cb67-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb67-14"><a href="#cb67-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legende</span></span>
-<span id="cb67-15"><a href="#cb67-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Bogastvo alelov (4 osebki)"</span>, <span class="at">fill =</span> <span class="st">"Država"</span>) <span class="sc">+</span></span>
-<span id="cb67-16"><a href="#cb67-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
-<span id="cb67-17"><a href="#cb67-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># država je prvi dve črki imena skupine</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>bogastvo<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(bogastvo<span class="sc">$</span>pop, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a><span class="co"># skupina na osi x, bogastvo alelov na osi y, barva po državi</span></span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bogastvo, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> bogastvo_alelov, <span class="at">fill =</span> drzava)) <span class="sc">+</span></span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># en stolpec za vsako skupino</span></span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vrstni red skupin na osi x</span></span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">limits =</span> skupine) <span class="sc">+</span></span>
+<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
+<span id="cb64-11"><a href="#cb64-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
+<span id="cb64-12"><a href="#cb64-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># os y začnemo pri 1 (najmanjša možna vrednost: en alel)</span></span>
+<span id="cb64-13"><a href="#cb64-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb64-14"><a href="#cb64-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi in legende</span></span>
+<span id="cb64-15"><a href="#cb64-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Bogastvo alelov (4 osebki)"</span>, <span class="at">fill =</span> <span class="st">"Država"</span>) <span class="sc">+</span></span>
+<span id="cb64-16"><a href="#cb64-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
+<span id="cb64-17"><a href="#cb64-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-bogastvo" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e4-bogastvo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-bogastvo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Slika&nbsp;7.10: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebkih). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-bogastvo-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E4_raznolikost_files/figure-html/fig-e4-bogastvo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Slika&nbsp;7.7: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebkih). Barva je država."><img src="E4_raznolikost_files/figure-html/fig-e4-bogastvo-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-bogastvo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.10: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebkih). Barva je država.
+Slika&nbsp;7.7: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebkih). Barva je država.
 </figcaption>
 </figure>
 </div>
@@ -2461,20 +2290,20 @@ Slika&nbsp;7.10: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebki
 <h2 class="anchored" data-anchor-id="sec-e4-casovno">Muzejski proti današnjim</h2>
 <p>Za tri države imamo <strong>muzejske</strong> (~1880–1950, v imenih skupin <code>His</code>) in <strong>današnje</strong> (po letu 1990, <code>Con</code>) vzorce. Primerjamo uHe in bogastvo alelov istih držav v obeh obdobjih.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># povežemo tabeli heterozigotnosti in bogastva alelov prek imena skupine</span></span>
-<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>casovno <span class="ot">&lt;-</span> <span class="fu">left_join</span>(het_tabela, bogastvo, <span class="at">by =</span> <span class="st">"pop"</span>)</span>
-<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a><span class="co"># država in obdobje iz imena skupine</span></span>
-<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>casovno<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(casovno<span class="sc">$</span>pop, <span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>casovno<span class="sc">$</span>obdobje <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">str_ends</span>(casovno<span class="sc">$</span>pop, <span class="st">"His"</span>), <span class="st">"muzejski"</span>, <span class="st">"današnji"</span>)</span>
-<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo države, ki imajo obe obdobji (GL, NO, DK)</span></span>
-<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a>casovno <span class="ot">&lt;-</span> <span class="fu">filter</span>(casovno, drzava <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"GL"</span>, <span class="st">"NO"</span>, <span class="st">"DK"</span>))</span>
-<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo primerjavo</span></span>
-<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">select</span>(casovno, drzava, obdobje, n.Ind, uHe, bogastvo_alelov), <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb68-13"><a href="#cb68-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>),</span>
-<span id="cb68-14"><a href="#cb68-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Raznolikost muzejskih in današnjih vzorcev iste države."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># povežemo tabeli heterozigotnosti in bogastva alelov prek imena skupine</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>casovno <span class="ot">&lt;-</span> <span class="fu">left_join</span>(het_tabela, bogastvo, <span class="at">by =</span> <span class="st">"pop"</span>)</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a><span class="co"># država in obdobje iz imena skupine</span></span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>casovno<span class="sc">$</span>drzava <span class="ot">&lt;-</span> <span class="fu">str_sub</span>(casovno<span class="sc">$</span>pop, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>casovno<span class="sc">$</span>obdobje <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">str_ends</span>(casovno<span class="sc">$</span>pop, <span class="st">"His"</span>), <span class="st">"muzejski"</span>, <span class="st">"današnji"</span>)</span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo države, ki imajo obe obdobji (GL, NO, DK)</span></span>
+<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a>casovno <span class="ot">&lt;-</span> <span class="fu">filter</span>(casovno, drzava <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"GL"</span>, <span class="st">"NO"</span>, <span class="st">"DK"</span>))</span>
+<span id="cb65-10"><a href="#cb65-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-11"><a href="#cb65-11" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo primerjavo</span></span>
+<span id="cb65-12"><a href="#cb65-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">select</span>(casovno, drzava, obdobje, n.Ind, uHe, bogastvo_alelov), <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb65-13"><a href="#cb65-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>),</span>
+<span id="cb65-14"><a href="#cb65-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Raznolikost muzejskih in današnjih vzorcev iste države."</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Raznolikost muzejskih in današnjih vzorcev iste države.</caption>
@@ -2535,6 +2364,67 @@ Slika&nbsp;7.10: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebki
 </div>
 </div>
 <p><strong>Kako beremo tabelo.</strong> Vsaka vrstica je ena država v enem obdobju. Na Grenlandiji in Norveškem sta uHe in bogastvo alelov v obeh obdobjih skoraj enaka. Na Danskem si meri nasprotujeta: uHe je pri muzejskih vzorcih nekoliko <strong>višja</strong>, bogastvo alelov pa <strong>nižje</strong>. Muzejski danski orli imajo veliko manjkajočih genotipov: stolpec <code>n.Ind</code> pove, da ima genotip v povprečju samo 2,5 od 4 osebkov. Pri rarefakciji zato pri mnogih SNP-jih dejansko pregledamo manj kot 4 osebke in najdemo manj alelov. uHe s popravkom za majhen vzorec na to ni tako občutljiva. Razlika med otoki in celino je bila <strong>že pri muzejskih vzorcih</strong> enako velika, zato je nastala prej kot v zadnjih ~100 letih.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Pomembno</span>Ali je razlika prava?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dve povprečji se skoraj vedno nekoliko razlikujeta. Vprašanje je, ali je razlika večja, kot bi jo dobili po naključju, če bi iz iste populacije dvakrat vzeli nekaj osebkov. Kot pri testu HWE (<a href="#sec-e4-hwe" class="quarto-xref"><span>Hardy-Weinbergovo ravnovesje</span></a>) je odgovor odvisen od velikosti vzorca.</p>
+<p>Razlike v uHe smo preverili s <strong>permutacijskim testom</strong>: orle dveh skupin smo 999-krat naključno premešali med skupini in vsakič izračunali razliko. p je delež premešanj, pri katerih je bila razlika vsaj tako velika kot prava.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Primerjava</th>
+<th>p</th>
+<th>Sklep</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>otoki proti celini</td>
+<td>–</td>
+<td>očitna razlika: H<sub>o</sub> orlov se sploh ne prekriva (<a href="#sec-e4-inbriding" class="quarto-xref"><span>Heterozigotnost po osebkih</span></a>)</td>
+</tr>
+<tr class="even">
+<td>GL_Con proti IS_Con</td>
+<td>0,007</td>
+<td>značilna</td>
+</tr>
+<tr class="odd">
+<td>NO_Con proti DK_Con</td>
+<td>0,001</td>
+<td>značilna</td>
+</tr>
+<tr class="even">
+<td>NO_Con proti NO_His</td>
+<td>0,67</td>
+<td>ni značilna</td>
+</tr>
+<tr class="odd">
+<td>DK_Con proti DK_His</td>
+<td>0,12</td>
+<td>ni značilna</td>
+</tr>
+<tr class="even">
+<td>GL_Con proti GL_His</td>
+<td>0,015</td>
+<td>formalno značilna, a zelo majhna (~2 %); lahko posledica manjkajočih genotipov v muzejskih vzorcih</td>
+</tr>
+</tbody>
+</table>
+<p>Spremembe raznolikosti od muzejskih do današnjih vzorcev torej ne moremo pokazati. To ne pomeni, da je ni bilo: pri 4–7 muzejskih osebkih z veliko manjkajočimi genotipi bi zaznali le zelo veliko spremembo.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2560,7 +2450,7 @@ Slika&nbsp;7.10: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebki
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Grenlandska populacija je bila v 20. stoletju zelo majhna, a se njena raznolikost od muzejskih do današnjih vzorcev skoraj ni spremenila. Kako je to mogoče? (Namig: za koliko se H<sub>e</sub> zmanjša v <span class="math inline">\(t\)</span> generacijah pri velikosti <span class="math inline">\(N_e\)</span>; generacijski čas orla je približno 8 let.)</li>
-<li>Na Danskem je današnja uHe nižja od muzejske. Poiščite, kaj se je z orli belorepci na Danskem dogajalo v 20. stoletju. Kako bi to lahko razložilo razliko? Zakaj smo pri tej razlagi previdni?</li>
+<li>Na Danskem je današnja uHe nekoliko nižja od muzejske, a razlika ni značilna (p = 0,12). Ali lahko sklepamo, da se raznolikost na Danskem ni spremenila? Poiščite, kaj se je z orli belorepci na Danskem dogajalo v 20. stoletju. Kaj bi potrebovali, da bi spremembo zanesljivo pokazali?</li>
 </ol>
 </div>
 </div>
@@ -2573,93 +2463,81 @@ Slika&nbsp;7.10: Bogastvo alelov (povprečno število alelov na SNP pri 4 osebki
 <p><strong>SFS</strong> pove, koliko SNP-jev ima redkejši alel v 1, 2, 3 … kopijah. Ker ne vemo, kateri alel je predniški, uporabljamo <strong>zložen</strong> (<em>folded</em>) SFS: štejemo kopije redkejšega alela, od 1 do <span class="math inline">\(n\)</span> (pri 25 osebkih, torej 50 kopijah, do 25).</p>
 <p>Za SFS potrebujemo isto število kopij na vseh SNP-jih. Zato obdržimo samo SNP-je, kjer imajo <strong>vsi</strong> islandski osebki genotip (<code>gl.filter.callrate()</code> z mejo 1).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo današnje islandske orle</span></span>
-<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>islandija <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli10, <span class="at">pop.list =</span> <span class="st">"IS_Con"</span>, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo SNP-je, kjer imajo genotip vsi osebki</span></span>
-<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>islandija <span class="ot">&lt;-</span> <span class="fu">gl.filter.callrate</span>(islandija, <span class="at">method =</span> <span class="st">"loc"</span>, <span class="at">threshold =</span> <span class="dv">1</span>, <span class="at">recalc =</span> <span class="cn">TRUE</span>, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a><span class="co"># število osebkov in SNP-jev</span></span>
-<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a><span class="fu">nInd</span>(islandija)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo današnje islandske orle</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>islandija <span class="ot">&lt;-</span> <span class="fu">gl.keep.pop</span>(orli10, <span class="at">pop.list =</span> <span class="st">"IS_Con"</span>, <span class="at">recalc =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo SNP-je, kjer imajo genotip vsi osebki</span></span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>islandija <span class="ot">&lt;-</span> <span class="fu">gl.filter.callrate</span>(islandija, <span class="at">method =</span> <span class="st">"loc"</span>, <span class="at">threshold =</span> <span class="dv">1</span>, <span class="at">recalc =</span> <span class="cn">TRUE</span>, <span class="at">plot.display =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a><span class="co"># število osebkov in SNP-jev</span></span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="fu">nInd</span>(islandija)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nLoc</span>(islandija)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nLoc</span>(islandija)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6456</code></pre>
 </div>
 </div>
-<p>Funkcija <code>gl.sfs()</code> iz paketa dartR.popgen izračuna zložen SFS in ga nariše:</p>
+<p>Funkcija <code>gl.sfs()</code> iz paketa dartR.popgen izračuna zložen SFS. Njen graf vključuje tudi monomorfne SNP-je, ki so tako številni, da ostalih stolpcev skoraj ne vidimo, zato ga ne rišemo (<code>plot.out = FALSE</code>) in kasneje narišemo svojega.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># zložen SFS: število SNP-jev z 0, 1, 2 ... 25 kopijami redkejšega alela</span></span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>sfs <span class="ot">&lt;-</span> <span class="fu">gl.sfs</span>(islandija)</span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>sfs</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># zložen SFS: število SNP-jev z 0, 1, 2 ... 25 kopijami redkejšega alela (grafa ne rišemo)</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>sfs <span class="ot">&lt;-</span> <span class="fu">gl.sfs</span>(islandija, <span class="at">plot.out =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>sfs</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  d0   d1   d2   d3   d4   d5   d6   d7   d8   d9  d10  d11  d12  d13  d14  d15 
 3973  225  185  172  131  100  119   94   89  114  106   80   79   79   96   80 
  d16  d17  d18  d19  d20  d21  d22  d23  d24  d25 
   91   85   69   87   79   72   60   77   81   33 </code></pre>
 </div>
-<div class="cell-output-display">
-<div id="fig-e4-sfs-dartr" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-e4-sfs-dartr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-sfs-dartr-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Slika&nbsp;7.11: Zložen SFS za današnje islandske orle (dartR)."><img src="E4_raznolikost_files/figure-html/fig-e4-sfs-dartr-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-sfs-dartr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.11: Zložen SFS za današnje islandske orle (dartR).
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Kako beremo izpis in graf.</strong> Prvi razred (<code>d0</code>) so SNP-ji, ki so na Islandiji <strong>monomorfni</strong> (redkejši alel ima 0 kopij), ostali razredi so segregacijska mesta. dartR nariše tudi <code>d0</code> kot prvi stolpec (na osi x pri 1). Ker je monomorfnih SNP-jev skoraj 4.000, so ostali stolpci stisnjeni ob os x in spektra skoraj ne vidimo. Zato v nadaljevanju narišemo svoj graf brez <code>d0</code> in zraven dodamo pričakovanje.</p>
+<p><strong>Kako beremo izpis.</strong> Prvi razred (<code>d0</code>) so SNP-ji, ki so na Islandiji <strong>monomorfni</strong> (redkejši alel ima 0 kopij; skoraj 4.000), ostali razredi so segregacijska mesta: <code>d1</code> je število SNP-jev, kjer ima redkejši alel 1 kopijo od 50, <code>d2</code> 2 kopiji … do <code>d25</code>.</p>
 </section>
 <section id="primerjava-z-nevtralnim-pričakovanjem" class="level3">
 <h3 class="anchored" data-anchor-id="primerjava-z-nevtralnim-pričakovanjem">Primerjava z nevtralnim pričakovanjem</h3>
 <p>Pri nevtralni populaciji stalne velikosti je pričakovano število SNP-jev z <span class="math inline">\(i\)</span> kopijami sorazmerno z <span class="math inline">\(\frac{1}{i} + \frac{1}{2n-i}\)</span>: redkih alelov je <strong>največ</strong>. Narišemo opaženi in pričakovani SFS skupaj:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># število kopij v vzorcu: 25 osebkov × 2</span></span>
-<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>kopije <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">nInd</span>(islandija)</span>
-<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela SFS brez monomorfnih SNP-jev (d0): število kopij redkejšega alela in število SNP-jev</span></span>
-<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>sfs_tabela <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">kopij =</span> <span class="dv">1</span><span class="sc">:</span>(kopije <span class="sc">/</span> <span class="dv">2</span>), <span class="at">snp =</span> sfs[<span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a><span class="co"># S: število segregacijskih (variabilnih) mest</span></span>
-<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">sum</span>(sfs_tabela<span class="sc">$</span>snp)</span>
-<span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a>S</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># število kopij v vzorcu: 25 osebkov × 2</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>kopije <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">nInd</span>(islandija)</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a><span class="co"># tabela SFS brez monomorfnih SNP-jev (d0): število kopij redkejšega alela in število SNP-jev</span></span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>sfs_tabela <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">kopij =</span> <span class="dv">1</span><span class="sc">:</span>(kopije <span class="sc">/</span> <span class="dv">2</span>), <span class="at">snp =</span> sfs[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a><span class="co"># S: število segregacijskih (variabilnih) mest</span></span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">sum</span>(sfs_tabela<span class="sc">$</span>snp)</span>
+<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a>S</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2483</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pričakovani zložen SFS pri nevtralni populaciji: 1/i + 1/(2n − i)</span></span>
-<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>utez <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> sfs_tabela<span class="sc">$</span>kopij <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> (kopije <span class="sc">-</span> sfs_tabela<span class="sc">$</span>kopij)</span>
-<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a><span class="co"># pri i = n sta oba člena isti razred, zato ga štejemo samo enkrat</span></span>
-<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>utez[sfs_tabela<span class="sc">$</span>kopij <span class="sc">==</span> kopije <span class="sc">/</span> <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (kopije <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a><span class="co"># uteži pretvorimo v število SNP-jev: vsota pričakovanih = S</span></span>
-<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>pricakovano <span class="ot">&lt;-</span> S <span class="sc">*</span> sfs_tabela<span class="sc">$</span>utez <span class="sc">/</span> <span class="fu">sum</span>(sfs_tabela<span class="sc">$</span>utez)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pričakovani zložen SFS pri nevtralni populaciji: 1/i + 1/(2n − i)</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>utez <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> sfs_tabela<span class="sc">$</span>kopij <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> (kopije <span class="sc">-</span> sfs_tabela<span class="sc">$</span>kopij)</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a><span class="co"># pri i = n sta oba člena isti razred, zato ga štejemo samo enkrat</span></span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>utez[sfs_tabela<span class="sc">$</span>kopij <span class="sc">==</span> kopije <span class="sc">/</span> <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (kopije <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a><span class="co"># uteži pretvorimo v število SNP-jev: vsota pričakovanih = S</span></span>
+<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>pricakovano <span class="ot">&lt;-</span> S <span class="sc">*</span> sfs_tabela<span class="sc">$</span>utez <span class="sc">/</span> <span class="fu">sum</span>(sfs_tabela<span class="sc">$</span>utez)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># število kopij redkejšega alela na osi x, število SNP-jev na osi y</span></span>
-<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sfs_tabela, <span class="fu">aes</span>(<span class="at">x =</span> kopij)) <span class="sc">+</span></span>
-<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># opaženi SFS</span></span>
-<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y =</span> snp), <span class="at">fill =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pričakovani SFS: rdeča črta s točkami</span></span>
-<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pricakovano), <span class="at">colour =</span> <span class="st">"#C62828"</span>) <span class="sc">+</span></span>
-<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> pricakovano), <span class="at">colour =</span> <span class="st">"#C62828"</span>) <span class="sc">+</span></span>
-<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi</span></span>
-<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Število kopij redkejšega alela (od 50)"</span>, <span class="at">y =</span> <span class="st">"Število SNP-jev"</span>) <span class="sc">+</span></span>
-<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
-<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># število kopij redkejšega alela na osi x, število SNP-jev na osi y</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sfs_tabela, <span class="fu">aes</span>(<span class="at">x =</span> kopij)) <span class="sc">+</span></span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># opaženi SFS</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y =</span> snp), <span class="at">fill =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pričakovani SFS: rdeča črta s točkami</span></span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pricakovano), <span class="at">colour =</span> <span class="st">"#C62828"</span>) <span class="sc">+</span></span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> pricakovano), <span class="at">colour =</span> <span class="st">"#C62828"</span>) <span class="sc">+</span></span>
+<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># imena osi</span></span>
+<span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Število kopij redkejšega alela (od 50)"</span>, <span class="at">y =</span> <span class="st">"Število SNP-jev"</span>) <span class="sc">+</span></span>
+<span id="cb75-10"><a href="#cb75-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># preprost videz grafa</span></span>
+<span id="cb75-11"><a href="#cb75-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e4-sfs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e4-sfs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E4_raznolikost_files/figure-html/fig-e4-sfs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij). Stolpci: opaženo; rdeče točke: pričakovano pri nevtralni populaciji stalne velikosti."><img src="E4_raznolikost_files/figure-html/fig-e4-sfs-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E4_raznolikost_files/figure-html/fig-e4-sfs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Slika&nbsp;7.8: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij). Stolpci: opaženo; rdeče točke: pričakovano pri nevtralni populaciji stalne velikosti."><img src="E4_raznolikost_files/figure-html/fig-e4-sfs-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e4-sfs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij). Stolpci: opaženo; rdeče točke: pričakovano pri nevtralni populaciji stalne velikosti.
+Slika&nbsp;7.8: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij). Stolpci: opaženo; rdeče točke: pričakovano pri nevtralni populaciji stalne velikosti.
 </figcaption>
 </figure>
 </div>
@@ -2681,26 +2559,32 @@ Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij).
 \theta_W = \frac{S}{a_1}, \qquad a_1 = 1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{2n-1}.
 \]</span></p>
 <p>Delimo z <span class="math inline">\(a_1\)</span>, ker v večjem vzorcu najdemo več segregacijskih mest. Pri nevtralni populaciji stalne velikosti sta π in θ<sub>W</sub> oceni iste količine <span class="math inline">\(\theta = 4 N_e \mu\)</span>.</p>
+<p>Razlika je v tem, kako štejeta SNP-je:</p>
+<ul>
+<li><strong>π</strong> zvišajo predvsem <strong>srednje pogosti aleli</strong>: SNP z alelom v 25 od 50 kopij prispeva 0,51, SNP z alelom v 1 kopiji le 0,04.</li>
+<li><strong>θ<sub>W</sub></strong> zvišajo predvsem <strong>redki aleli</strong>: vsak variabilni SNP šteje 1, ne glede na frekvenco.</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prispevek enega SNP-ja z i kopijami redkejšega alela k π</span></span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>prispevek <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> sfs_tabela<span class="sc">$</span>kopij <span class="sc">*</span> (kopije <span class="sc">-</span> sfs_tabela<span class="sc">$</span>kopij) <span class="sc">/</span> (kopije <span class="sc">*</span> (kopije <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="co"># π na naboru: vsota prispevkov vseh SNP-jev</span></span>
-<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>pi_nabor <span class="ot">&lt;-</span> <span class="fu">sum</span>(sfs_tabela<span class="sc">$</span>snp <span class="sc">*</span> sfs_tabela<span class="sc">$</span>prispevek)</span>
-<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>pi_nabor</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prispevek enega SNP-ja z i kopijami redkejšega alela k π</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>sfs_tabela<span class="sc">$</span>prispevek <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> sfs_tabela<span class="sc">$</span>kopij <span class="sc">*</span> (kopije <span class="sc">-</span> sfs_tabela<span class="sc">$</span>kopij) <span class="sc">/</span> (kopije <span class="sc">*</span> (kopije <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="co"># π na naboru: vsota prispevkov vseh SNP-jev</span></span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>pi_nabor <span class="ot">&lt;-</span> <span class="fu">sum</span>(sfs_tabela<span class="sc">$</span>snp <span class="sc">*</span> sfs_tabela<span class="sc">$</span>prispevek)</span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>pi_nabor</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 741.0759</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a1 = 1 + 1/2 + 1/3 + ... + 1/(2n − 1)</span></span>
-<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>a1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span><span class="sc">:</span>(kopije <span class="sc">-</span> <span class="dv">1</span>)))</span>
-<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Wattersonova θ na naboru</span></span>
-<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>theta_W <span class="ot">&lt;-</span> S <span class="sc">/</span> a1</span>
-<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>theta_W</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a1 = 1 + 1/2 + 1/3 + ... + 1/(2n − 1)</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>a1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span><span class="sc">:</span>(kopije <span class="sc">-</span> <span class="dv">1</span>)))</span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Wattersonova θ na naboru</span></span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>theta_W <span class="ot">&lt;-</span> S <span class="sc">/</span> a1</span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>theta_W</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 554.3394</code></pre>
 </div>
 </div>
+<p><strong>Kako beremo rezultat.</strong> π je večja od θ<sub>W</sub>, ker ima Islandija malo redkih alelov (SFS zgoraj). Absolutni vrednosti nimata biološkega pomena: sta vsoti čez SNP-je, ki so na Islandiji v celoti genotipizirani, in ne raznolikost na bazni par. Pomen ima samo <strong>primerjava med njima</strong>, ki jo naredi Tajima D.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2744,27 +2628,45 @@ Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij).
 </tr>
 </tbody>
 </table>
-<p>D je razlika <span class="math inline">\(\pi - \theta_W\)</span>, deljena z njenim standardnim odklonom. Konstante <span class="math inline">\(a_2\)</span>, <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span>, <span class="math inline">\(e_1\)</span>, <span class="math inline">\(e_2\)</span> so odvisne samo od števila kopij (Tajima 1989):</p>
+<p>D je razlika <span class="math inline">\(\pi - \theta_W\)</span>, deljena z njenim standardnim odklonom, torej razlika, izražena v standardnih odklonih:</p>
+<p><span class="math display">\[D = \frac{\pi - \theta_W}{\sqrt{e_1 S + e_2 S (S - 1)}}\]</span></p>
+<p>Standardni odklon pove, koliko bi razlika nihala že po naključju v nevtralni populaciji. Konstanti <span class="math inline">\(e_1\)</span> in <span class="math inline">\(e_2\)</span> sta odvisni samo od števila kopij (Tajima 1989), ne od podatkov. Izračunamo ju v naslednjem chunku; kodo odprete s klikom, a je ni treba razumeti.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a2 = 1 + 1/2² + 1/3² + ... + 1/(2n − 1)²</span></span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>a2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span><span class="sc">:</span>(kopije <span class="sc">-</span> <span class="dv">1</span>))<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="co"># konstante iz Tajima (1989)</span></span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>b1 <span class="ot">&lt;-</span> (kopije <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="dv">3</span> <span class="sc">*</span> (kopije <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>b2 <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> (kopije<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> kopije <span class="sc">+</span> <span class="dv">3</span>) <span class="sc">/</span> (<span class="dv">9</span> <span class="sc">*</span> kopije <span class="sc">*</span> (kopije <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a>c1 <span class="ot">&lt;-</span> b1 <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> a1</span>
-<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a>c2 <span class="ot">&lt;-</span> b2 <span class="sc">-</span> (kopije <span class="sc">+</span> <span class="dv">2</span>) <span class="sc">/</span> (a1 <span class="sc">*</span> kopije) <span class="sc">+</span> a2 <span class="sc">/</span> a1<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> c1 <span class="sc">/</span> a1</span>
-<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a>e2 <span class="ot">&lt;-</span> c2 <span class="sc">/</span> (a1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> a2)</span>
-<span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-12"><a href="#cb83-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Tajima D za današnje islandske orle</span></span>
-<span id="cb83-13"><a href="#cb83-13" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> (pi_nabor <span class="sc">-</span> theta_W) <span class="sc">/</span> <span class="fu">sqrt</span>(e1 <span class="sc">*</span> S <span class="sc">+</span> e2 <span class="sc">*</span> S <span class="sc">*</span> (S <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb83-14"><a href="#cb83-14" aria-hidden="true" tabindex="-1"></a>D</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Pokaži kodo: konstante iz Tajima (1989)</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a2 = 1 + 1/2² + 1/3² + ... + 1/(2n − 1)²</span></span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>a2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span><span class="sc">:</span>(kopije <span class="sc">-</span> <span class="dv">1</span>))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a><span class="co"># konstante iz Tajima (1989)</span></span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>b1 <span class="ot">&lt;-</span> (kopije <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="dv">3</span> <span class="sc">*</span> (kopije <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>b2 <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> (kopije<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> kopije <span class="sc">+</span> <span class="dv">3</span>) <span class="sc">/</span> (<span class="dv">9</span> <span class="sc">*</span> kopije <span class="sc">*</span> (kopije <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>c1 <span class="ot">&lt;-</span> b1 <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> a1</span>
+<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a>c2 <span class="ot">&lt;-</span> b2 <span class="sc">-</span> (kopije <span class="sc">+</span> <span class="dv">2</span>) <span class="sc">/</span> (a1 <span class="sc">*</span> kopije) <span class="sc">+</span> a2 <span class="sc">/</span> a1<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a>e1 <span class="ot">&lt;-</span> c1 <span class="sc">/</span> a1</span>
+<span id="cb80-10"><a href="#cb80-10" aria-hidden="true" tabindex="-1"></a>e2 <span class="ot">&lt;-</span> c2 <span class="sc">/</span> (a1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> a2)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># razlika med π in θW</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>razlika <span class="ot">&lt;-</span> pi_nabor <span class="sc">-</span> theta_W</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>razlika</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 186.7365</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># standardni odklon razlike</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>sd_razlike <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(e1 <span class="sc">*</span> S <span class="sc">+</span> e2 <span class="sc">*</span> S <span class="sc">*</span> (S <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>sd_razlike</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 151.3398</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tajima D za današnje islandske orle</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> razlika <span class="sc">/</span> sd_razlike</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>D</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.233889</code></pre>
 </div>
 </div>
-<p>Na Islandiji je <strong>D pozitiven</strong>: π je večja od θ<sub>W</sub>, ker je redkih alelov premalo (to smo videli na SFS).</p>
+<p><strong>Kako beremo rezultat.</strong> Na Islandiji je <strong>D pozitiven</strong> (razlika 187 je 1,23 standardnega odklona 151): redkih alelov je premalo. Vrednosti med približno −2 in 2 so v mejah naključja, zato <strong>D = 1,23 ni značilen</strong>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2788,7 +2690,7 @@ Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij).
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Izračunajte SFS, θ<sub>W</sub> in Tajima D še za današnje grenlandske orle (GL_Con, 12 osebkov). Kaj morate v kodi spremeniti? Ali je D na Grenlandiji večji ali manjši kot na Islandiji? Zakaj ne smemo neposredno primerjati vrednosti π na naboru med Islandijo in Grenlandijo?</p>
+<p>Izračunajte SFS, θ<sub>W</sub> in Tajima D še za današnje norveške orle (NO_Con). Kaj morate v kodi spremeniti? Ali je D na celini manjši kot na otoku? Koliko SNP-jev ostane na Norveškem in zakaj? Zakaj ne smemo neposredno primerjati vrednosti π na naboru med Islandijo in Norveško?</p>
 </div>
 </div>
 </section>
@@ -2797,20 +2699,20 @@ Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij).
 <h2 class="anchored" data-anchor-id="sec-e4-shrani">Shranimo rezultate</h2>
 <p>Tabele shranimo v mapo <code>rezultati</code>, da jih lahko uporabimo v poročilu ali v naslednjih vajah:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost po skupinah</span></span>
-<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(het_tabela, <span class="st">"rezultati/heterozigotnost.csv"</span>)</span>
-<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost po osebkih</span></span>
-<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(het_ind, <span class="st">"rezultati/heterozigotnost_osebki.csv"</span>)</span>
-<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a><span class="co"># bogastvo alelov</span></span>
-<span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(bogastvo, <span class="st">"rezultati/bogastvo_alelov.csv"</span>)</span>
-<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-10"><a href="#cb85-10" aria-hidden="true" tabindex="-1"></a><span class="co"># SNP-ji, ki značilno odstopajo od HWE po populacijah</span></span>
-<span id="cb85-11"><a href="#cb85-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(hwe_populacije, <span class="st">"rezultati/hwe_populacije.csv"</span>)</span>
-<span id="cb85-12"><a href="#cb85-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-13"><a href="#cb85-13" aria-hidden="true" tabindex="-1"></a><span class="co"># SFS za Islandijo</span></span>
-<span id="cb85-14"><a href="#cb85-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(sfs_tabela, <span class="st">"rezultati/sfs_IS_Con.csv"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost po skupinah</span></span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(het_tabela, <span class="st">"rezultati/heterozigotnost.csv"</span>)</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a><span class="co"># heterozigotnost po osebkih</span></span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(het_ind, <span class="st">"rezultati/heterozigotnost_osebki.csv"</span>)</span>
+<span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a><span class="co"># bogastvo alelov</span></span>
+<span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(bogastvo, <span class="st">"rezultati/bogastvo_alelov.csv"</span>)</span>
+<span id="cb87-9"><a href="#cb87-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb87-10"><a href="#cb87-10" aria-hidden="true" tabindex="-1"></a><span class="co"># SNP-ji, ki značilno odstopajo od HWE po populacijah</span></span>
+<span id="cb87-11"><a href="#cb87-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(hwe_populacije, <span class="st">"rezultati/hwe_populacije.csv"</span>)</span>
+<span id="cb87-12"><a href="#cb87-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb87-13"><a href="#cb87-13" aria-hidden="true" tabindex="-1"></a><span class="co"># SFS za Islandijo</span></span>
+<span id="cb87-14"><a href="#cb87-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(sfs_tabela, <span class="st">"rezultati/sfs_IS_Con.csv"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="sec-e4-clanek" class="level2">
@@ -2988,7 +2890,7 @@ Slika&nbsp;7.12: Zložen SFS za današnje islandske orle (25 osebkov, 50 kopij).
 </tr>
 <tr class="odd">
 <td>Ali se je raznolikost v zadnjih ~100 letih zmanjšala?</td>
-<td>Na Grenlandiji in Norveškem ne. Na Danskem meri ne kažejo iste smeri (4 muzejski osebki z veliko manjkajočimi genotipi). Razlika med otoki in celino je starejša.</td>
+<td>Značilne spremembe ne moremo pokazati (malo muzejskih vzorcev z veliko manjkajočimi genotipi). Razlika med otoki in celino je bila enaka že pri muzejskih vzorcih, zato je starejša.</td>
 </tr>
 <tr class="even">
 <td>Ali lahko izračunamo π na bazni par, N<sub>e</sub>, nepristranski SFS in D?</td>
