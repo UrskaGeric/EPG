@@ -199,6 +199,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <a href="../E3/E3_stara_dna.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dodatek k vaji 3: posebnosti historičnih vzorcev (stara DNA)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E4/E4_raznolikost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -239,11 +244,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../E3/E3_ancient_dna_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Supplement to Practical 3: historical samples (ancient DNA)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../E4/E4_diversity_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practical 4: Genetic diversity</span></a>
   </div>
 </li>
       </ul>
@@ -1179,7 +1179,7 @@ c82b3ae Initial commit</code></pre>
 </section>
 <section id="repository-structure" class="level3">
 <h3 class="anchored" data-anchor-id="repository-structure">Repository structure</h3>
-<p>Create folders for all practicals. Git does not track empty folders, so they will appear on GitHub only after you save the first file in them.</p>
+<p>Create folders for all practicals. Git does not track empty folders, so they will appear on GitHub only after you save the first file in them. Each practical keeps <strong>everything in its own folder</strong>: your <code>.qmd</code> file, the data (folder <code>data/</code>) and the results (folder <code>results/</code>). Data and results are not uploaded to GitHub (see <code>.gitignore</code> below).</p>
 <pre class="text"><code>EPG-2026-surname/
 ├── .git/                  # hidden folder with the history (created by Git, do not edit)
 ├── .gitignore             # files that Git does not upload to GitHub
@@ -1189,10 +1189,12 @@ c82b3ae Initial commit</code></pre>
 ├── E1_git/
 ├── E2_simulations/
 ├── E3_plink/
+│   ├── E3_plink.qmd       # your file
+│   ├── data/              # data for the practical (NOT uploaded to GitHub!)
+│   └── results/           # output files (NOT uploaded to GitHub!)
 ├── E4_diversity/
 ├── E5_structure/
-├── E6_relatedness/
-└── data/                  # data (NOT uploaded to GitHub!)</code></pre>
+└── E6_relatedness/</code></pre>
 </section>
 <section id="gitignore-what-we-do-not-upload-to-github" class="level3">
 <h3 class="anchored" data-anchor-id="gitignore-what-we-do-not-upload-to-github"><code>.gitignore</code>: what we do not upload to GitHub</h3>
@@ -1205,6 +1207,8 @@ c82b3ae Initial commit</code></pre>
 <p>Add the following to the end of <code>.gitignore</code> (the <em>R</em> template already contains <code>.Rhistory</code>, <code>.RData</code> and <code>.Rproj.user/</code>):</p>
 <pre class="text"><code># --- data and intermediate files (EPG) ---
 data/
+results/
+*.zip
 *.vcf
 *.vcf.gz
 *.bed
@@ -1306,7 +1310,7 @@ data/
 <span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to reproduce the analyses</span></span>
 <span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Download the data for each practical as described in the practical into the <span class="in">`data/`</span> folder (not on GitHub).</span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Download the data for each practical as described in the practical into the <span class="in">`data/`</span> folder of that practical (not on GitHub).</span>
 <span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Open <span class="in">`EPG-2026-surname.Rproj`</span> in RStudio.</span>
 <span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Render the <span class="in">`.qmd`</span> of each practical.</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Keep the <strong>Software</strong> and <strong>How to reproduce the analyses</strong> sections up to date. You can see your R version with <code>R.version.string</code> and the PLINK version with <code>--version</code>. This way anyone (including you in a year) will know which software produced the results.</p>

@@ -199,6 +199,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <a href="../E3/E3_stara_dna.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dodatek k vaji 3: posebnosti historičnih vzorcev (stara DNA)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E4/E4_raznolikost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -239,11 +244,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../E3/E3_ancient_dna_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Supplement to Practical 3: historical samples (ancient DNA)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../E4/E4_diversity_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practical 4: Genetic diversity</span></a>
   </div>
 </li>
       </ul>
@@ -1184,7 +1184,7 @@ c82b3ae Initial commit</code></pre>
 </section>
 <section id="struktura-repozitorija" class="level3">
 <h3 class="anchored" data-anchor-id="struktura-repozitorija">Struktura repozitorija</h3>
-<p>Ustvarite mape za vse vaje. Prazne mape Git ne spremlja, zato bodo na GitHubu vidne šele, ko vanje shranite prvo datoteko.</p>
+<p>Ustvarite mape za vse vaje. Prazne mape Git ne spremlja, zato bodo na GitHubu vidne šele, ko vanje shranite prvo datoteko. Vsaka vaja ima <strong>vse v svoji mapi</strong>: vašo datoteko <code>.qmd</code>, podatke (mapa <code>podatki/</code>) in rezultate (mapa <code>rezultati/</code>). Podatki in rezultati ne gredo na GitHub (glej <code>.gitignore</code> spodaj).</p>
 <pre class="text"><code>EPG-2026-priimek/
 ├── .git/                  # skrita mapa z zgodovino (ustvari jo Git, ne urejajte je)
 ├── .gitignore             # datoteke, ki jih Git ne nalaga na GitHub
@@ -1194,10 +1194,12 @@ c82b3ae Initial commit</code></pre>
 ├── E1_git/
 ├── E2_simulacije/
 ├── E3_plink/
+│   ├── E3_plink.qmd       # vaša datoteka
+│   ├── podatki/           # podatki za vajo (NE gredo na GitHub!)
+│   └── rezultati/         # izhodne datoteke (NE gredo na GitHub!)
 ├── E4_raznolikost/
 ├── E5_struktura/
-├── E6_sorodnost/
-└── data/                  # podatki (NE gredo na GitHub!)</code></pre>
+└── E6_sorodnost/</code></pre>
 </section>
 <section id="gitignore-česa-ne-nalagamo-na-github" class="level3">
 <h3 class="anchored" data-anchor-id="gitignore-česa-ne-nalagamo-na-github"><code>.gitignore</code>: česa ne nalagamo na GitHub</h3>
@@ -1209,7 +1211,9 @@ c82b3ae Initial commit</code></pre>
 </ul>
 <p>Na konec datoteke <code>.gitignore</code> (predloga <em>R</em> že vsebuje <code>.Rhistory</code>, <code>.RData</code> in <code>.Rproj.user/</code>) dodajte:</p>
 <pre class="text"><code># --- podatki in vmesne datoteke (EPG) ---
-data/
+podatki/
+rezultati/
+*.zip
 *.vcf
 *.vcf.gz
 *.bed
@@ -1311,7 +1315,7 @@ data/
 <span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Kako ponoviti analize</span></span>
 <span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Podatke za vsako vajo prenesite po navodilih vaje v mapo <span class="in">`data/`</span> (ni na GitHubu).</span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Podatke za vsako vajo prenesite po navodilih vaje v mapo <span class="in">`podatki/`</span> te vaje (ni na GitHubu).</span>
 <span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Odprite <span class="in">`EPG-2026-priimek.Rproj`</span> v RStudiu.</span>
 <span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Izrišite (*Render*) <span class="in">`.qmd`</span> posamezne vaje.</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Razdelka <strong>Programi</strong> in <strong>Kako ponoviti analize</strong> sproti dopolnjujte. Različico R vidite z <code>R.version.string</code>, programa PLINK pa z <code>--version</code>. Tako bo vsak (tudi vi čez eno leto) vedel, s katerimi programi so rezultati nastali.</p>
@@ -1565,7 +1569,7 @@ Fast-forward
 <ol type="1">
 <li>Katero je glavno raziskovalno vprašanje članka? Zakaj je zanimivo, da je vrsta z veliko sposobnostjo razširjanja genetsko strukturirana?</li>
 <li>Iz katerih držav so vzorci? Katere populacije so <strong>otoške</strong> in katere <strong>celinske</strong>?</li>
-<li>Kaj so <strong>historični</strong> vzorci in zakaj so jih avtorji vključili poleg sodobnih?</li>
+<li>Kaj so <strong>muzejski</strong> vzorci in zakaj so jih avtorji vključili poleg današnjih?</li>
 <li>Kakšen tip podatkov so uporabili (sekvenciranje, število SNP-jev) in kako so podatke filtrirali?</li>
 <li>Naštejte analize, ki so jih naredili (npr. genetska raznolikost, F<sub>ST</sub>, PCA, ADMIXTURE, inbriding, efektivna velikost populacije). Katera slika ali tabela prikazuje rezultat posamezne analize?</li>
 <li>Kakšne so glavne ugotovitve glede raznolikosti in inbridinga otoških populacij v primerjavi s celinskimi?</li>

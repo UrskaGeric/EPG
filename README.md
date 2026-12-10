@@ -15,8 +15,8 @@ V tem repozitoriju je spletna knjiga z navodili za vaje pri predmetu Evolucijska
 | 1 | [Nadzor različic z Gitom in GitHubom](https://urskageric.github.io/EPG/E1/E1_nadzor_razlicic.html) | |
 | 2 | [Modeli in simulacije v populacijski genetiki](https://urskageric.github.io/EPG/E2/E2_simulacije.html) | |
 | 3 | [SNP-podatki, kontrola kakovosti in priprava genotipov s PLINK-om](https://urskageric.github.io/EPG/E3/E3_plink.html) | |
-| 3 | [Dodatek: posebnosti historičnih vzorcev (stara DNA)](https://urskageric.github.io/EPG/E3/E3_stara_dna.html) | |
-| 4 | [Genetska raznolikost](https://urskageric.github.io/EPG/E4/E4_diversity_EN.html) | (angleška stran) |
+| 3 | [Dodatek: posebnosti muzejskih vzorcev (stara DNA)](https://urskageric.github.io/EPG/E3/E3_stara_dna.html) | |
+| 4 | [Genetska raznolikost](https://urskageric.github.io/EPG/E4/E4_raznolikost.html) | |
 | 5 | Populacijska struktura in diferenciacija v prostoru | (kmalu) |
 | 6 | Sorodnost, inbriding, ROH in efektivna velikost | (kmalu) |
 
@@ -24,7 +24,7 @@ V tem repozitoriju je spletna knjiga z navodili za vaje pri predmetu Evolucijska
 
 Podatki so preveliki, da bi bili med datotekami repozitorija. Najdete jih pod [**Releases**](https://github.com/UrskaGeric/EPG/releases) (desno na strani repozitorija):
 
-- [**E3_vaja3_podatki.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_vaja3_podatki.zip) (100 MB): `eagle.vcf.gz` (92 orlov belorepcev, 218.126 variant, od tega 209.821 dvoalelnih SNP-jev), metapodatki in imena kromosomov.
+- [**E3_plink_podatki.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_plink_podatki.zip) (100 MB): `eagle.vcf.gz` (92 orlov belorepcev, 218.126 variant, od tega 209.821 dvoalelnih SNP-jev), metapodatki in imena kromosomov.
 
 Prenesete jih v **brskalniku**: kliknite na ime datoteke zgoraj in ZIP se shrani v mapo Prenosi (*Downloads*). Računa GitHub ne potrebujete. `git clone` in `git pull` teh podatkov **ne** preneseta. Kako jih uporabite, piše v vaji 3.
 
@@ -41,7 +41,7 @@ EPG/
 ├── E1/                  # vaja 1: Git in GitHub
 ├── E2/                  # vaja 2: modeli in simulacije
 ├── E3/                  # vaja 3: PLINK in kontrola kakovosti; stara DNA
-├── E4/                  # vaja 4: genetska raznolikost (angleška stran)
+├── E4/                  # vaja 4: genetska raznolikost
 ├── literatura/          # članki (PDF, prosto dostopni)
 ├── images/              # naslovnice knjig na strani Literatura
 ├── site_libs/           # tehnične datoteke knjige (meni, videz)
@@ -73,7 +73,7 @@ This repository contains the online book with instructions for the practicals of
 | 2 | [Population genetic models and simulations](https://urskageric.github.io/EPG/E2/E2_simulations_EN.html) | |
 | 3 | [SNP data, quality control and genotype preparation with PLINK](https://urskageric.github.io/EPG/E3/E3_plink_EN.html) | |
 | 3 | [Supplement: historical samples (ancient DNA)](https://urskageric.github.io/EPG/E3/E3_ancient_dna_EN.html) | |
-| 4 | [Genetic diversity](https://urskageric.github.io/EPG/E4/E4_diversity_EN.html) | |
+| 4 | Genetic diversity | (coming soon) |
 | 5 | Population structure and differentiation in space | (coming soon) |
 | 6 | Relatedness, inbreeding, ROH and effective size | (coming soon) |
 
@@ -81,7 +81,7 @@ This repository contains the online book with instructions for the practicals of
 
 The data are too large to be among the repository files. You will find them under [**Releases**](https://github.com/UrskaGeric/EPG/releases) (on the right of the repository page):
 
-- [**E3_practical3_data.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_practical3_data.zip) (100 MB): `eagle.vcf.gz` (92 white-tailed eagles, 218,126 variants, of which 209,821 are biallelic SNPs), metadata and chromosome names.
+- [**E3_plink_data.zip**](https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_plink_data.zip) (100 MB): `eagle.vcf.gz` (92 white-tailed eagles, 218,126 variants, of which 209,821 are biallelic SNPs), metadata and chromosome names.
 
 Download them in your **browser**: click the file name above and the ZIP is saved to your Downloads folder. You do not need a GitHub account. `git clone` and `git pull` do **not** download these data. Practical 3 explains how to use them.
 
@@ -98,7 +98,6 @@ EPG/
 ├── E1/                  # Practical 1: Git and GitHub
 ├── E2/                  # Practical 2: models and simulations
 ├── E3/                  # Practical 3: PLINK and quality control; ancient DNA
-├── E4/                  # Practical 4: genetic diversity
 ├── literatura/          # papers (PDF, open access)
 ├── images/              # book covers on the Literature page
 ├── site_libs/           # technical files of the book (menu, style)

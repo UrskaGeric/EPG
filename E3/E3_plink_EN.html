@@ -231,6 +231,11 @@ window.Quarto = {
   <a href="../E3/E3_stara_dna.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dodatek k vaji 3: posebnosti historičnih vzorcev (stara DNA)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E4/E4_raznolikost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -271,11 +276,6 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../E3/E3_ancient_dna_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Supplement to Practical 3: historical samples (ancient DNA)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../E4/E4_diversity_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practical 4: Genetic diversity</span></a>
   </div>
 </li>
       </ul>
@@ -618,10 +618,10 @@ window.Quarto = {
 <div id="fig-e3-pipeline-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-pipeline-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/snp_pipeline_EN.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Slika&nbsp;10.1: Steps of SNP analysis from reads to the final dataset. In this practical we start in column 3: basic QC and relatedness; then the path splits into a dataset without and a dataset after the MAF filter and LD pruning. Click the image to enlarge it."><img src="images/snp_pipeline_EN.png" class="img-fluid figure-img"></a>
+<a href="images/snp_pipeline_EN.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Slika&nbsp;11.1: Steps of SNP analysis from reads to the final dataset. In this practical we start in column 3: basic QC and relatedness; then the path splits into a dataset without and a dataset after the MAF filter and LD pruning. Click the image to enlarge it."><img src="images/snp_pipeline_EN.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-pipeline-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.1: Steps of SNP analysis from reads to the final dataset. In this practical we start in column 3: basic QC and relatedness; then the path splits into a dataset without and a dataset after the MAF filter and LD pruning. Click the image to enlarge it.
+Slika&nbsp;11.1: Steps of SNP analysis from reads to the final dataset. In this practical we start in column 3: basic QC and relatedness; then the path splits into a dataset without and a dataset after the MAF filter and LD pruning. Click the image to enlarge it.
 </figcaption>
 </figure>
 </div>
@@ -691,7 +691,7 @@ Slika&nbsp;10.1: Steps of SNP analysis from reads to the final dataset. In this 
 </tbody>
 </table>
 <p>The label after the colon (<em>tag</em>) is the program version. Don’t use the tag <code>latest</code>, because it changes over time.</p>
-<p><strong>From the terminal</strong> (WSL, macOS, Linux), in the <code>practical3</code> folder:</p>
+<p><strong>From the terminal</strong> (WSL, macOS, Linux), in the <code>E3_plink</code> folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span>:/data <span class="at">-w</span> /data quay.io/biocontainers/plink2:2.0.0a.6.9--h9948957_0 plink2 <span class="at">--version</span></span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>--rm</code>: the container is deleted when it finishes,</li>
@@ -728,7 +728,7 @@ Slika&nbsp;10.1: Steps of SNP analysis from reads to the final dataset. In this 
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># example: allele frequencies</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">plink_docker</span>(<span class="st">"plink2"</span>, <span class="st">"--bfile"</span>, <span class="st">"results/eagle_0_import"</span>, <span class="st">"--freq"</span>, <span class="st">"--out"</span>, <span class="st">"results/freq_docker"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>File paths must be <strong>relative</strong> (<code>results/...</code>), because the container only sees the <code>practical3</code> folder (as <code>/data</code>). PLINK in the container is the Linux version, also on Windows and macOS.</p>
+<p>File paths must be <strong>relative</strong> (<code>results/...</code>), because the container only sees the <code>E3_plink</code> folder (as <code>/data</code>). PLINK in the container is the Linux version, also on Windows and macOS.</p>
 </div>
 </div>
 </div>
@@ -1012,10 +1012,10 @@ Slika&nbsp;10.1: Steps of SNP analysis from reads to the final dataset. In this 
 <div id="fig-e3-ped-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-ped-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/ped_file.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Slika&nbsp;10.2: Example of a .ped file: each row is one individual. The first 6 columns describe the individual, the genotypes start in column 7. Individual NA07022 has 0 0 at the fourth and eighth SNP, which means a missing genotype."><img src="images/ped_file.jpg" class="img-fluid figure-img" width="505"></a>
+<a href="images/ped_file.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Slika&nbsp;11.2: Example of a .ped file: each row is one individual. The first 6 columns describe the individual, the genotypes start in column 7. Individual NA07022 has 0 0 at the fourth and eighth SNP, which means a missing genotype."><img src="images/ped_file.jpg" class="img-fluid figure-img" width="505"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-ped-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.2: Example of a <code>.ped</code> file: each row is one individual. The first 6 columns describe the individual, the genotypes start in column 7. Individual NA07022 has <code>0 0</code> at the fourth and eighth SNP, which means a missing genotype.
+Slika&nbsp;11.2: Example of a <code>.ped</code> file: each row is one individual. The first 6 columns describe the individual, the genotypes start in column 7. Individual NA07022 has <code>0 0</code> at the fourth and eighth SNP, which means a missing genotype.
 </figcaption>
 </figure>
 </div>
@@ -1054,10 +1054,10 @@ Slika&nbsp;10.2: Example of a <code>.ped</code> file: each row is one individual
 <div id="fig-e3-map-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-map-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/map_file.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Slika&nbsp;10.3: Example of a .map file: each row is one SNP (chromosome, name, cM, position)."><img src="images/map_file.jpg" class="img-fluid figure-img" width="291"></a>
+<a href="images/map_file.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Slika&nbsp;11.3: Example of a .map file: each row is one SNP (chromosome, name, cM, position)."><img src="images/map_file.jpg" class="img-fluid figure-img" width="291"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-map-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.3: Example of a <code>.map</code> file: each row is one SNP (chromosome, name, cM, position).
+Slika&nbsp;11.3: Example of a <code>.map</code> file: each row is one SNP (chromosome, name, cM, position).
 </figcaption>
 </figure>
 </div>
@@ -1151,10 +1151,10 @@ IS_Con  A6533  0      0      0   -9         1           1:175633  0   175633    
 <div id="fig-e3-formats-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-formats-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/plink_formati_EN.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Slika&nbsp;10.4: PLINK file formats and conversions between them. Blue boxes are files, red boxes are commands. Click the image to enlarge it."><img src="images/plink_formati_EN.png" class="img-fluid figure-img"></a>
+<a href="images/plink_formati_EN.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Slika&nbsp;11.4: PLINK file formats and conversions between them. Blue boxes are files, red boxes are commands. Click the image to enlarge it."><img src="images/plink_formati_EN.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-formats-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.4: PLINK file formats and conversions between them. Blue boxes are files, red boxes are commands. Click the image to enlarge it.
+Slika&nbsp;11.4: PLINK file formats and conversions between them. Blue boxes are files, red boxes are commands. Click the image to enlarge it.
 </figcaption>
 </figure>
 </div>
@@ -1278,7 +1278,9 @@ Slika&nbsp;10.4: PLINK file formats and conversions between them. Blue boxes are
 </div>
 <section id="folders-and-paths" class="level3">
 <h3 class="anchored" data-anchor-id="folders-and-paths">Folders and paths</h3>
-<p>Download <a href="https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_practical3_data.zip">E3_practical3_data.zip</a> (100 MB) from GitHub and unzip it. You get the folder <code>practical3</code> with the folder <code>data</code>. Add <code>plink.exe</code> and <code>plink2.exe</code> to the <code>data</code> folder. Then, in RStudio, create <strong>your own</strong> Quarto file in the folder <code>practical3</code> (<em>File → New File → Quarto Document</em>), save it as <code>E3_plink.qmd</code> and write the code from these instructions into it step by step. The header of the file (YAML) should look like this; <code>df-print: kable</code> prints the tables neatly in the HTML:</p>
+<p>We work on Practical 3 in the folder <code>E3_plink</code> of your repository <code>EPG-2026-surname</code> (Practical 1).</p>
+<p>Download <a href="https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_plink_data.zip">E3_plink_data.zip</a> (100 MB) from GitHub and unzip it into the <strong>main folder of your repository</strong> <code>EPG-2026-surname</code>. The ZIP contains the folder <code>E3_plink</code> with the folder <code>data</code>, so the data end up in the Practical 3 folder by themselves. On Windows, right-click the ZIP → <em>Extract All</em> → <em>Browse</em> and choose the folder <code>EPG-2026-surname</code>. The path must <strong>not</strong> end with <code>...\E3_plink_data</code> (otherwise Windows creates one more folder named after the ZIP). Add <code>plink.exe</code> and <code>plink2.exe</code> to the <code>data</code> folder.</p>
+<p>Then open your project <code>EPG-2026-surname</code> in RStudio, create <strong>your own</strong> Quarto file in the folder <code>E3_plink</code> (<em>File → New File → Quarto Document</em>), save it as <code>E3_plink.qmd</code> and write the code from these instructions into it step by step. The header of the file (YAML) should look like this; <code>df-print: kable</code> prints the tables neatly in the HTML:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Practical 3: PLINK"</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Name Surname"</span></span>
@@ -1287,15 +1289,17 @@ Slika&nbsp;10.4: PLINK file formats and conversions between them. Blue boxes are
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">df-print</span><span class="kw">:</span><span class="at"> kable</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The structure must be:</p>
-<pre class="text"><code>practical3/
-├── E3_plink.qmd             # your file (you write it yourself)
-├── data/
-│   ├── eagle.vcf.gz          # genotypes (VCF, compressed)
-│   ├── eagle_metadata.csv    # one individual per row
-│   ├── chromosoms_eagle.csv  # chromosome names
-│   ├── plink.exe             # PLINK 1.9 (macOS/Linux: plink)
-│   └── plink2.exe            # PLINK 2 (macOS/Linux: plink2)
-└── results/                  # PLINK writes here (created automatically)</code></pre>
+<pre class="text"><code>EPG-2026-surname/
+└── E3_plink/
+    ├── E3_plink.qmd              # your file (you write it yourself)
+    ├── data/                     # not on GitHub (.gitignore)
+    │   ├── eagle.vcf.gz          # genotypes (VCF, compressed)
+    │   ├── eagle_metadata.csv    # one individual per row
+    │   ├── chromosoms_eagle.csv  # chromosome names
+    │   ├── plink.exe             # PLINK 1.9 (macOS/Linux: plink)
+    │   └── plink2.exe            # PLINK 2 (macOS/Linux: plink2)
+    └── results/                  # PLINK writes here (created automatically; not on GitHub)</code></pre>
+<p>The folders <code>data</code> and <code>results</code> must be in <code>.gitignore</code> (Practical 1). If they are not there yet, add them.</p>
 <p>We set all paths <strong>once, at the start</strong>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load the tidyverse package (reading tables, data wrangling and plots)</span></span>
@@ -2205,10 +2209,10 @@ LR606183.1 3</code></pre>
 <div id="fig-e3-snps-per-chromosome-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-snps-per-chromosome-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_EN_files/figure-html/fig-e3-snps-per-chromosome-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Slika&nbsp;10.5: Number of SNPs per chromosome. Longer chromosomes have more SNPs."><img src="E3_plink_EN_files/figure-html/fig-e3-snps-per-chromosome-en-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E3_plink_EN_files/figure-html/fig-e3-snps-per-chromosome-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Slika&nbsp;11.5: Number of SNPs per chromosome. Longer chromosomes have more SNPs."><img src="E3_plink_EN_files/figure-html/fig-e3-snps-per-chromosome-en-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-snps-per-chromosome-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.5: Number of SNPs per chromosome. Longer chromosomes have more SNPs.
+Slika&nbsp;11.5: Number of SNPs per chromosome. Longer chromosomes have more SNPs.
 </figcaption>
 </figure>
 </div>
@@ -2470,10 +2474,10 @@ Slika&nbsp;10.5: Number of SNPs per chromosome. Longer chromosomes have more SNP
 <div id="fig-e3-missing-samples-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-missing-samples-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_EN_files/figure-html/fig-e3-missing-samples-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Slika&nbsp;10.6: Proportion of missing genotypes per individual, sorted from the smallest to the largest, by period. The red dashed line is the chosen threshold --mind 0.8."><img src="E3_plink_EN_files/figure-html/fig-e3-missing-samples-en-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E3_plink_EN_files/figure-html/fig-e3-missing-samples-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Slika&nbsp;11.6: Proportion of missing genotypes per individual, sorted from the smallest to the largest, by period. The red dashed line is the chosen threshold --mind 0.8."><img src="E3_plink_EN_files/figure-html/fig-e3-missing-samples-en-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-missing-samples-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.6: Proportion of missing genotypes per individual, sorted from the smallest to the largest, by period. The red dashed line is the chosen threshold <code>--mind 0.8</code>.
+Slika&nbsp;11.6: Proportion of missing genotypes per individual, sorted from the smallest to the largest, by period. The red dashed line is the chosen threshold <code>--mind 0.8</code>.
 </figcaption>
 </figure>
 </div>
@@ -2864,10 +2868,10 @@ Slika&nbsp;10.6: Proportion of missing genotypes per individual, sorted from the
 <div id="fig-e3-missing-snp-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-missing-snp-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_EN_files/figure-html/fig-e3-missing-snp-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Slika&nbsp;10.7: Proportion of missing genotypes per SNP (after --mind 0.8)."><img src="E3_plink_EN_files/figure-html/fig-e3-missing-snp-en-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E3_plink_EN_files/figure-html/fig-e3-missing-snp-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Slika&nbsp;11.7: Proportion of missing genotypes per SNP (after --mind 0.8)."><img src="E3_plink_EN_files/figure-html/fig-e3-missing-snp-en-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-missing-snp-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.7: Proportion of missing genotypes per SNP (after <code>--mind 0.8</code>).
+Slika&nbsp;11.7: Proportion of missing genotypes per SNP (after <code>--mind 0.8</code>).
 </figcaption>
 </figure>
 </div>
@@ -3482,10 +3486,10 @@ Slika&nbsp;10.7: Proportion of missing genotypes per SNP (after <code>--mind 0.8
 <div id="fig-e3-maf-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-maf-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_EN_files/figure-html/fig-e3-maf-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Slika&nbsp;10.8: Distribution of MAF in our dataset (only variable, filtered sites after LD pruning). The dashed lines are the common thresholds 0.01 and 0.05."><img src="E3_plink_EN_files/figure-html/fig-e3-maf-en-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E3_plink_EN_files/figure-html/fig-e3-maf-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Slika&nbsp;11.8: Distribution of MAF in our dataset (only variable, filtered sites after LD pruning). The dashed lines are the common thresholds 0.01 and 0.05."><img src="E3_plink_EN_files/figure-html/fig-e3-maf-en-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-maf-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.8: Distribution of MAF in our dataset (only variable, filtered sites after LD pruning). The dashed lines are the common thresholds 0.01 and 0.05.
+Slika&nbsp;11.8: Distribution of MAF in our dataset (only variable, filtered sites after LD pruning). The dashed lines are the common thresholds 0.01 and 0.05.
 </figcaption>
 </figure>
 </div>
@@ -3909,10 +3913,10 @@ Slika&nbsp;10.8: Distribution of MAF in our dataset (only variable, filtered sit
 <div id="fig-e3-hwe-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-hwe-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_EN_files/figure-html/fig-e3-hwe-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Slika&nbsp;10.9: Mean observed (Ho) and expected (He) heterozygosity in all eagles together and within two contemporary populations. In all eagles together Ho is clearly lower than He (Wahlund effect); within populations the two are close."><img src="E3_plink_EN_files/figure-html/fig-e3-hwe-en-1.png" class="img-fluid figure-img" width="576"></a>
+<a href="E3_plink_EN_files/figure-html/fig-e3-hwe-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Slika&nbsp;11.9: Mean observed (Ho) and expected (He) heterozygosity in all eagles together and within two contemporary populations. In all eagles together Ho is clearly lower than He (Wahlund effect); within populations the two are close."><img src="E3_plink_EN_files/figure-html/fig-e3-hwe-en-1.png" class="img-fluid figure-img" width="576"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-hwe-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.9: Mean observed (Ho) and expected (He) heterozygosity in all eagles together and within two contemporary populations. In all eagles together Ho is clearly lower than He (Wahlund effect); within populations the two are close.
+Slika&nbsp;11.9: Mean observed (Ho) and expected (He) heterozygosity in all eagles together and within two contemporary populations. In all eagles together Ho is clearly lower than He (Wahlund effect); within populations the two are close.
 </figcaption>
 </figure>
 </div>
@@ -3994,7 +3998,7 @@ Slika&nbsp;10.9: Mean observed (Ho) and expected (He) heterozygosity in all eagl
 </div>
 <section id="sec-e3-think-ld-en" class="level3">
 <h3 class="anchored" data-anchor-id="sec-e3-think-ld-en">Think: where does LD pruning matter?</h3>
-<p>The diagram (<a href="#fig-e3-pipeline-en" class="quarto-xref">Slika&nbsp;<span>10.1</span></a>) splits after basic QC and relatedness into two datasets: <strong>without</strong> the MAF filter and LD pruning and <strong>after</strong> them. We applied the MAF filter ourselves (<a href="#sec-e3-maf-en" class="quarto-xref"><span>Filter 4: rare alleles (--maf), only for analyses of structure</span></a>), so we have a dataset without it and one with it. LD pruning, however, was already done by the authors, so we do not have a dataset without LD pruning. Before using them for analyses in Practicals 4–6, think about where this will affect the result.</p>
+<p>The diagram (<a href="#fig-e3-pipeline-en" class="quarto-xref">Slika&nbsp;<span>11.1</span></a>) splits after basic QC and relatedness into two datasets: <strong>without</strong> the MAF filter and LD pruning and <strong>after</strong> them. We applied the MAF filter ourselves (<a href="#sec-e3-maf-en" class="quarto-xref"><span>Filter 4: rare alleles (--maf), only for analyses of structure</span></a>), so we have a dataset without it and one with it. LD pruning, however, was already done by the authors, so we do not have a dataset without LD pruning. Before using them for analyses in Practicals 4–6, think about where this will affect the result.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4222,10 +4226,10 @@ Slika&nbsp;10.9: Mean observed (Ho) and expected (He) heterozygosity in all eagl
 <div id="fig-e3-cascade-en" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-cascade-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_EN_files/figure-html/fig-e3-cascade-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Slika&nbsp;10.10: Filtering cascade: number of SNPs (top) and individuals (bottom) after each step."><img src="E3_plink_EN_files/figure-html/fig-e3-cascade-en-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E3_plink_EN_files/figure-html/fig-e3-cascade-en-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Slika&nbsp;11.10: Filtering cascade: number of SNPs (top) and individuals (bottom) after each step."><img src="E3_plink_EN_files/figure-html/fig-e3-cascade-en-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-cascade-en-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;10.10: Filtering cascade: number of SNPs (top) and individuals (bottom) after each step.
+Slika&nbsp;11.10: Filtering cascade: number of SNPs (top) and individuals (bottom) after each step.
 </figcaption>
 </figure>
 </div>
@@ -4359,7 +4363,7 @@ Slika&nbsp;10.10: Filtering cascade: number of SNPs (top) and individuals (botto
 <li>Calculate HWE also for <code>GL_Con</code> and <code>DK_Con</code>. Are the results similar to those for <code>IS_Con</code> and <code>NO_Con</code>? Why are there fewer deviations in smaller groups? (Hint: the power of the test.)</li>
 <li>Look up in Hansen et al.&nbsp;(2023) whether the authors checked relatedness. Does our result agree with theirs?</li>
 <li><strong>For the faster ones:</strong> we always check metadata against the data. The authors published the proportion of missing genotypes in the column <code>Frac._missing_SNPs</code> (values from 0 to 945). In which unit is it given? With one command, check whether it agrees with our <code>f_miss</code> to within 0.01 for all individuals.</li>
-<li>Copy your file <code>E3_plink.qmd</code> from the folder <code>practical3</code> to the folder <code>E3_plink</code> of your repository <code>EPG-2026-surname</code> (Practical 1), then <code>commit</code> and <code>push</code>. Don’t upload the <code>data</code> and <code>results</code> folders.</li>
+<li><code>commit</code> and <code>push</code> your file <code>E3_plink.qmd</code>. Before that, check with <code>git status</code> that the folders <code>data</code> and <code>results</code> are not among the changes.</li>
 </ol>
 </section>
 <section id="references" class="level2 unnumbered">

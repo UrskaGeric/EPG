@@ -65,7 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../uvod_EN.html" rel="next">
+<link href="../E4/E4_raznolikost.html" rel="next">
 <link href="../E3/E3_plink.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -199,6 +199,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <a href="../E3/E3_stara_dna.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Dodatek k vaji 3: posebnosti historičnih vzorcev (stara DNA)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E4/E4_raznolikost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -239,11 +244,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../E3/E3_ancient_dna_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Supplement to Practical 3: historical samples (ancient DNA)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../E4/E4_diversity_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practical 4: Genetic diversity</span></a>
   </div>
 </li>
       </ul>
@@ -310,7 +310,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Ta stran dopolnjuje vajo 3. Za izvedbo vaje ni obvezna, preberite pa jo, preden boste v vajah 4–6 primerjali historične in sodobne orle. Del orlov v naših podatkih so namreč muzejski primerki, stari približno 100 let, njihova DNA pa ima posebnosti, ki vplivajo na genotipe. V prvem delu je razloženo, kaj se z DNA zgodi po smrti in kako poškodbe prepoznamo, v drugem pa, kaj o tem povedo genotipi naših orlov.</p>
+<p>Ta stran dopolnjuje vajo 3. Za izvedbo vaje ni obvezna, preberite pa jo, preden boste v vajah 4–6 primerjali muzejske in današnje orle. Del orlov v naših podatkih so namreč muzejski primerki, stari približno 100 let, njihova DNA pa ima posebnosti, ki vplivajo na genotipe. V prvem delu je razloženo, kaj se z DNA zgodi po smrti in kako poškodbe prepoznamo, v drugem pa, kaj o tem povedo genotipi naših orlov.</p>
 <section id="sec-e3d-poskodbe" class="level2">
 <h2 class="anchored" data-anchor-id="sec-e3d-poskodbe">Kaj se zgodi z molekulo DNA po smrti</h2>
 <p><strong>Stara DNA</strong> (<em>ancient DNA</em>, aDNA) ni določena s starostjo vzorca, ampak z njegovim stanjem: to je vsaka DNA iz neživega vira, ki kaže znake razgradnje. Med staro DNA zato sodijo tudi naši muzejski orli, stari približno 100 let. Po smrti organizma se popravljanje DNA ustavi in molekula začne razpadati (<a href="#fig-e3d-poskodbe" class="quarto-xref">Slika&nbsp;<span>6.1</span></a>):</p>
@@ -493,11 +493,14 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                 <span class="at">TU =</span> <span class="st">"#7F7F7F"</span>)   <span class="co"># Turčija</span></span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># oblika točke za vsako obdobje: 16 = krog, 17 = trikotnik</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>oblike_obdobja <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">sodobni =</span> <span class="dv">16</span>, historični <span class="ot">=</span> <span class="dv">17</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>oblike_obdobja <span class="ot">&lt;-</span> <span class="fu">c</span>(današnji <span class="ot">=</span> <span class="dv">16</span>, <span class="at">muzejski =</span> <span class="dv">17</span>)</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"># preberemo metapodatke orlov (ena vrstica = en osebek)</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(podatki, <span class="st">"eagle_metadata.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(meta)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># obdobje poimenujemo po slovensko: His = muzejski, Con = današnji vzorci</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>meta<span class="sc">$</span>obdobje <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(meta<span class="sc">$</span>Time <span class="sc">==</span> <span class="st">"His"</span>, <span class="st">"muzejski"</span>, <span class="st">"današnji"</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(meta)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -518,11 +521,11 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <col style="width: 6%">
 <col style="width: 2%">
 <col style="width: 8%">
-<col style="width: 6%">
+<col style="width: 5%">
 <col style="width: 10%">
 <col style="width: 3%">
 <col style="width: 3%">
-<col style="width: 6%">
+<col style="width: 5%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -557,7 +560,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">Faxaflói</td>
 <td style="text-align: left;">2003</td>
@@ -580,7 +583,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">Faxaflói</td>
 <td style="text-align: left;">2003</td>
@@ -603,7 +606,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">N-Breidafjordur</td>
 <td style="text-align: left;">2003</td>
@@ -626,7 +629,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">S-Breidafjordur</td>
 <td style="text-align: left;">2003</td>
@@ -649,7 +652,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">Vestfirdir</td>
 <td style="text-align: left;">2003</td>
@@ -672,7 +675,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">N-Breidafjordur</td>
 <td style="text-align: left;">2003</td>
@@ -919,7 +922,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <tr class="odd">
 <td style="text-align: left;">A6512</td>
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">0.0125774</td>
 <td style="text-align: right;">207182</td>
 <td style="text-align: right;">0.1037590</td>
@@ -928,7 +931,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <tr class="even">
 <td style="text-align: left;">A6517</td>
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">0.0112286</td>
 <td style="text-align: right;">207465</td>
 <td style="text-align: right;">0.1375895</td>
@@ -937,7 +940,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <tr class="odd">
 <td style="text-align: left;">A6533</td>
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">0.0201267</td>
 <td style="text-align: right;">205598</td>
 <td style="text-align: right;">0.1563877</td>
@@ -946,7 +949,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <tr class="even">
 <td style="text-align: left;">A6541</td>
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">0.0439851</td>
 <td style="text-align: right;">200592</td>
 <td style="text-align: right;">0.1365010</td>
@@ -955,7 +958,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <tr class="odd">
 <td style="text-align: left;">A6551</td>
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">0.0151558</td>
 <td style="text-align: right;">206641</td>
 <td style="text-align: right;">0.1393963</td>
@@ -964,7 +967,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 <tr class="even">
 <td style="text-align: left;">A6552</td>
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">0.0457056</td>
 <td style="text-align: right;">200231</td>
 <td style="text-align: right;">0.1358431</td>
@@ -977,7 +980,7 @@ Slika&nbsp;6.4: Profili poškodb na odčitkih (rdeče C → T, modro G → A, po
 </div>
 <p>Iz tabele <code>.scount</code> imamo za vsak osebek dve meri:</p>
 <ul>
-<li><strong>Ts/Tv</strong>: razmerje med številom tranzicij in transverzij med nereferenčnimi genotipi osebka (glede na referenčni genom). Če bi v podatkih ostalo veliko lažnih tranzicij C → T in G → A, bi pri historičnih vzorcih pričakovali <strong>višji</strong> Ts/Tv.</li>
+<li><strong>Ts/Tv</strong>: razmerje med številom tranzicij in transverzij med nereferenčnimi genotipi osebka (glede na referenčni genom). Če bi v podatkih ostalo veliko lažnih tranzicij C → T in G → A, bi pri muzejskih vzorcih pričakovali <strong>višji</strong> Ts/Tv.</li>
 <li><strong>Heterozigotnost</strong> (<code>het</code>): delež heterozigotnih genotipov med <strong>poklicanimi</strong> genotipi na SNP-jih, <code>HET_SNP_CT / (HOM_REF_CT + HOM_ALT_SNP_CT + HET_SNP_CT)</code>. Manjkajoči genotipi niso v imenovalcu. To <strong>ni</strong> heterozigotnost celotnega genoma (na bazni par): VCF vsebuje samo variabilna, filtrirana in LD-pruned mesta, zato je vrednost uporabna samo za primerjavo med osebki znotraj tega nabora.</li>
 </ul>
 <div class="cell">
@@ -1045,23 +1048,23 @@ Slika&nbsp;6.6: Opažena heterozigotnost na SNP-jih po osebkih, ločeno po obdob
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">3.004</td>
-<td style="text-align: right;">0.256</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">2.989</td>
 <td style="text-align: right;">0.210</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">3.004</td>
+<td style="text-align: right;">0.256</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <p>Povprečni Ts/Tv se med obdobjema praktično ne razlikuje. To je skladno z opažanjem avtorjev, da so poškodbe omejene na konce odčitkov, <strong>ne dokazuje</strong> pa, da poškodb ni bilo: Ts/Tv iz poklicanih SNP-jev ni neposredna mera poškodb na odčitkih, nanj vplivajo tudi sestava variant, filtri in način klica genotipov, majhen delež lažnih tranzicij pa se v razmerju skoraj ne pozna.</p>
-<p>Heterozigotnost je pri historičnih vzorcih v povprečju višja. Preden to razložimo, poglejmo, <strong>iz katerih držav</strong> so vzorci v obeh obdobjih:</p>
+<p>Heterozigotnost je pri muzejskih vzorcih v povprečju višja. Preden to razložimo, poglejmo, <strong>iz katerih držav</strong> so vzorci v obeh obdobjih:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># osebke razdelimo po državah in obdobjih</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>po_skupinah <span class="ot">&lt;-</span> <span class="fu">group_by</span>(osebki, CO, obdobje)</span>
@@ -1080,15 +1083,6 @@ Slika&nbsp;6.6: Opažena heterozigotnost na SNP-jih po osebkih, ločeno po obdob
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Povprečja po državah in obdobjih.</caption>
-<colgroup>
-<col style="width: 4%">
-<col style="width: 16%">
-<col style="width: 12%">
-<col style="width: 24%">
-<col style="width: 9%">
-<col style="width: 16%">
-<col style="width: 15%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">CO</th>
@@ -1103,25 +1097,25 @@ Slika&nbsp;6.6: Opažena heterozigotnost na SNP-jih po osebkih, ločeno po obdob
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">DK</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">0.316</td>
-<td style="text-align: right;">2.848</td>
-<td style="text-align: right;">0.484</td>
-<td style="text-align: right;">108184</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">DK</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">11</td>
 <td style="text-align: right;">0.279</td>
 <td style="text-align: right;">2.933</td>
 <td style="text-align: right;">0.046</td>
 <td style="text-align: right;">200121</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">DK</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;">2.848</td>
+<td style="text-align: right;">0.484</td>
+<td style="text-align: right;">108184</td>
+</tr>
 <tr class="odd">
 <td style="text-align: left;">ES</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0.305</td>
 <td style="text-align: right;">2.951</td>
@@ -1130,61 +1124,61 @@ Slika&nbsp;6.6: Opažena heterozigotnost na SNP-jih po osebkih, ločeno po obdob
 </tr>
 <tr class="even">
 <td style="text-align: left;">GL</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">0.157</td>
-<td style="text-align: right;">3.090</td>
-<td style="text-align: right;">0.389</td>
-<td style="text-align: right;">128105</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">GL</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">0.163</td>
 <td style="text-align: right;">2.972</td>
 <td style="text-align: right;">0.042</td>
 <td style="text-align: right;">201071</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">GL</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">3.090</td>
+<td style="text-align: right;">0.389</td>
+<td style="text-align: right;">128105</td>
+</tr>
 <tr class="even">
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.151</td>
-<td style="text-align: right;">3.110</td>
-<td style="text-align: right;">0.773</td>
-<td style="text-align: right;">47598</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">0.140</td>
 <td style="text-align: right;">3.012</td>
 <td style="text-align: right;">0.020</td>
 <td style="text-align: right;">205552</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">IS</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">3.110</td>
+<td style="text-align: right;">0.773</td>
+<td style="text-align: right;">47598</td>
+</tr>
 <tr class="even">
 <td style="text-align: left;">NO</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">0.307</td>
-<td style="text-align: right;">3.000</td>
-<td style="text-align: right;">0.511</td>
-<td style="text-align: right;">102666</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">NO</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: right;">0.315</td>
 <td style="text-align: right;">3.016</td>
 <td style="text-align: right;">0.222</td>
 <td style="text-align: right;">163240</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">NO</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.307</td>
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">0.511</td>
+<td style="text-align: right;">102666</td>
+</tr>
 <tr class="even">
 <td style="text-align: left;">TU</td>
-<td style="text-align: left;">historični</td>
+<td style="text-align: left;">muzejski</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0.292</td>
 <td style="text-align: right;">2.938</td>
@@ -1214,52 +1208,52 @@ Slika&nbsp;6.6: Opažena heterozigotnost na SNP-jih po osebkih, ločeno po obdob
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">DK</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: left;">današnji</td>
+<td style="text-align: right;">11</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">DK</td>
-<td style="text-align: left;">sodobni</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ES</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">GL</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: left;">današnji</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">GL</td>
-<td style="text-align: left;">sodobni</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">IS</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">IS</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">25</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">IS</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">2</td>
+</tr>
 <tr class="even">
 <td style="text-align: left;">NO</td>
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: left;">današnji</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NO</td>
-<td style="text-align: left;">sodobni</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">13</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TU</td>
-<td style="text-align: left;">historični</td>
+<td style="text-align: left;">muzejski</td>
 <td style="text-align: right;">1</td>
 </tr>
 </tbody>
@@ -1267,7 +1261,7 @@ Slika&nbsp;6.6: Opažena heterozigotnost na SNP-jih po osebkih, ločeno po obdob
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3d-het-drzave-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;6.7: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsaka točka je en osebek, n je število osebkov v skupini. Skupine z enim ali dvema osebkoma (npr. historična Islandija, Turčija) ne povedo veliko.
+Slika&nbsp;6.7: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsaka točka je en osebek, n je število osebkov v skupini. Skupine z enim ali dvema osebkoma (npr. muzejski vzorci z Islandije, Turčija) ne povedo veliko.
 </figcaption>
 </figure>
 </div>
@@ -1277,23 +1271,23 @@ Slika&nbsp;6.7: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsa
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span>                                                     <span class="co"># velikost točk</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> n_skupin, <span class="fu">aes</span>(<span class="at">y =</span> <span class="cn">Inf</span>, <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, n)),        <span class="co"># število osebkov na vrhu grafa</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.6</span>), <span class="at">vjust =</span> <span class="fl">1.3</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="co"># nad pravo obdobje</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(historični <span class="ot">=</span> <span class="st">"#B5542C"</span>, <span class="at">sodobni =</span> <span class="st">"#1F5FA8"</span>)) <span class="sc">+</span>   <span class="co"># barvi obdobij</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">muzejski =</span> <span class="st">"#B5542C"</span>, današnji <span class="ot">=</span> <span class="st">"#1F5FA8"</span>)) <span class="sc">+</span>   <span class="co"># barvi obdobij</span></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Država"</span>, <span class="at">y =</span> <span class="st">"Heterozigotnost na SNP-jih"</span>, <span class="at">colour =</span> <span class="st">"Obdobje"</span>) <span class="sc">+</span>       <span class="co"># imena osi in legende</span></span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()                                                                  <span class="co"># preprost videz grafa</span></span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-e3d-het-drzave-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3d-het-drzave-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_stara_dna_files/figure-html/fig-e3d-het-drzave-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Slika&nbsp;6.8: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsaka točka je en osebek, n je število osebkov v skupini. Skupine z enim ali dvema osebkoma (npr. historična Islandija, Turčija) ne povedo veliko."><img src="E3_stara_dna_files/figure-html/fig-e3d-het-drzave-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="E3_stara_dna_files/figure-html/fig-e3d-het-drzave-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Slika&nbsp;6.8: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsaka točka je en osebek, n je število osebkov v skupini. Skupine z enim ali dvema osebkoma (npr. muzejski vzorci z Islandije, Turčija) ne povedo veliko."><img src="E3_stara_dna_files/figure-html/fig-e3d-het-drzave-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3d-het-drzave-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;6.8: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsaka točka je en osebek, n je število osebkov v skupini. Skupine z enim ali dvema osebkoma (npr. historična Islandija, Turčija) ne povedo veliko.
+Slika&nbsp;6.8: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsaka točka je en osebek, n je število osebkov v skupini. Skupine z enim ali dvema osebkoma (npr. muzejski vzorci z Islandije, Turčija) ne povedo veliko.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Med sodobnimi vzorci je 25 islandskih orlov, ki imajo zelo nizko heterozigotnost, med historičnimi pa prevladujejo norveški in danski. Znotraj posamezne države sta obdobji večinoma podobni. Razlika med povprečjema obeh obdobij je zato v veliki meri posledica <strong>različne sestave vzorcev</strong>, ne nujno spremembe raznolikosti skozi čas.</p>
+<p>Med današnjimi vzorci je 25 islandskih orlov, ki imajo zelo nizko heterozigotnost, med muzejskimi pa prevladujejo norveški in danski. Znotraj posamezne države sta obdobji večinoma podobni. Razlika med povprečjema obeh obdobij je zato v veliki meri posledica <strong>različne sestave vzorcev</strong>, ne nujno spremembe raznolikosti skozi čas.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1304,7 +1298,7 @@ Slika&nbsp;6.8: Opažena heterozigotnost na SNP-jih po državah in obdobjih. Vsa
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Višja povprečna heterozigotnost historičnih vzorcev <strong>ne dokazuje</strong>, da je bila populacija pred 100 leti bolj raznolika. Razlika je lahko posledica različne zastopanosti držav, resničnih bioloških razlik, razlik v pokritosti in kakovosti, napak pri klicu genotipov ali tega, na katerih mestih je bilo genotip sploh mogoče poklicati. Obdobja zato primerjamo <strong>znotraj iste države</strong>. Statističnega testa tu ne delamo: skupine so majhne (npr. 2 historična islandska orla), osebki pa niso neodvisni od države.</p>
+<p>Višja povprečna heterozigotnost muzejskih vzorcev <strong>ne dokazuje</strong>, da je bila populacija pred 100 leti bolj raznolika. Razlika je lahko posledica različne zastopanosti držav, resničnih bioloških razlik, razlik v pokritosti in kakovosti, napak pri klicu genotipov ali tega, na katerih mestih je bilo genotip sploh mogoče poklicati. Obdobja zato primerjamo <strong>znotraj iste države</strong>. Statističnega testa tu ne delamo: skupine so majhne (npr. 2 muzejska islandska orla), osebki pa niso neodvisni od države.</p>
 </div>
 </div>
 <section id="heterozigotnost-in-manjkajoči-podatki" class="level3">
@@ -1330,7 +1324,7 @@ Slika&nbsp;6.9: Opažena heterozigotnost na SNP-jih proti deležu manjkajočih g
 </div>
 </div>
 </div>
-<p>Heterozigotnost je izračunana <strong>samo iz poklicanih genotipov</strong>, zato temelji pri osebku s 70 % manjkajočih genotipov na približno trikrat manj mestih kot pri osebku brez manjkajočih. Več manjkajočih podatkov ne pomeni nujno nižje heterozigotnosti, ocene pa niso enako zanesljive. Manjkajoči podatki tudi <strong>niso naključni</strong>: pri nizki pokritosti se lažje pokliče homozigot kot heterozigot, filtri kakovosti pa lahko pri historičnih vzorcih izločijo drugačna mesta kot pri sodobnih. Povezava med osema na tem grafu zato ne pomeni, da manjkajoči podatki <strong>povzročajo</strong> višjo ali nižjo heterozigotnost.</p>
+<p>Heterozigotnost je izračunana <strong>samo iz poklicanih genotipov</strong>, zato temelji pri osebku s 70 % manjkajočih genotipov na približno trikrat manj mestih kot pri osebku brez manjkajočih. Več manjkajočih podatkov ne pomeni nujno nižje heterozigotnosti, ocene pa niso enako zanesljive. Manjkajoči podatki tudi <strong>niso naključni</strong>: pri nizki pokritosti se lažje pokliče homozigot kot heterozigot, filtri kakovosti pa lahko pri muzejskih vzorcih izločijo drugačna mesta kot pri današnjih. Povezava med osema na tem grafu zato ne pomeni, da manjkajoči podatki <strong>povzročajo</strong> višjo ali nižjo heterozigotnost.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1343,9 +1337,9 @@ Slika&nbsp;6.9: Opažena heterozigotnost na SNP-jih proti deležu manjkajočih g
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Ali se Ts/Tv razlikuje med obdobji? Ali lahko iz tega sklepamo, da poškodb ni bilo? Zakaj ne?</li>
-<li>Primerjajte heterozigotnost historičnih in sodobnih vzorcev <strong>znotraj iste države</strong> (tabela po državah). Ali je razlika še vedno vidna? Zakaj se povprečji obeh obdobij razlikujeta bolj kot obdobji znotraj držav?</li>
+<li>Primerjajte heterozigotnost muzejskih in današnjih vzorcev <strong>znotraj iste države</strong> (tabela po državah). Ali je razlika še vedno vidna? Zakaj se povprečji obeh obdobij razlikujeta bolj kot obdobji znotraj držav?</li>
 <li>Kaj je imenovalec v formuli za <code>het</code>? Na koliko mestih temelji ocena pri osebku z 70 % manjkajočih genotipov in na koliko pri osebku brez njih? Kateri oceni bolj zaupate?</li>
-<li>Katere razlage (biološke in tehnične) so možne, če bi bila heterozigotnost historičnih vzorcev višja tudi znotraj iste države?</li>
+<li>Katere razlage (biološke in tehnične) so možne, če bi bila heterozigotnost muzejskih vzorcev višja tudi znotraj iste države?</li>
 </ol>
 </div>
 </div>
@@ -1359,7 +1353,7 @@ Slika&nbsp;6.9: Opažena heterozigotnost na SNP-jih proti deležu manjkajočih g
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Pri historičnih vzorcih je vsak rezultat lahko mešanica biologije in tehnike (manj podatkov, poškodbe, napake genotipizacije). V praksi poškodbe preverimo že na odčitkih (npr. <strong>mapDamage</strong>) in jih pred klicem variant odstranimo. Ena od možnosti je tudi analiza <strong>samo s transverzijami</strong>, na katere deaminacija ne vpliva. To bomo poskusili pri PCA v vaji 5.</p>
+<p>Pri muzejskih vzorcih je vsak rezultat lahko mešanica biologije in tehnike (manj podatkov, poškodbe, napake genotipizacije). V praksi poškodbe preverimo že na odčitkih (npr. <strong>mapDamage</strong>) in jih pred klicem variant odstranimo. Ena od možnosti je tudi analiza <strong>samo s transverzijami</strong>, na katere deaminacija ne vpliva. To bomo poskusili pri PCA v vaji 5.</p>
 </div>
 </div>
 </section>
@@ -1790,8 +1784,8 @@ Slika&nbsp;6.9: Opažena heterozigotnost na SNP-jih proti deležu manjkajočih g
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../uvod_EN.html" class="pagination-link" aria-label="Introduction">
-        <span class="nav-page-text">Introduction</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../E4/E4_raznolikost.html" class="pagination-link" aria-label="Vaja 4: Genetska raznolikost">
+        <span class="nav-page-text"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

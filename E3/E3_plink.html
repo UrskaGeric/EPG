@@ -231,6 +231,11 @@ window.Quarto = {
   <a href="../E3/E3_stara_dna.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dodatek k vaji 3: posebnosti historičnih vzorcev (stara DNA)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E4/E4_raznolikost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -271,11 +276,6 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../E3/E3_ancient_dna_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Supplement to Practical 3: historical samples (ancient DNA)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../E4/E4_diversity_EN.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practical 4: Genetic diversity</span></a>
   </div>
 </li>
       </ul>
@@ -383,7 +383,7 @@ window.Quarto = {
 <li>za vsak filter utemeljiti mejo in povedati, koliko osebkov oziroma SNP-jev odstrani,</li>
 <li>pripraviti dva končna nabora za vaje 4–6 in prikazati <strong>kaskado filtriranja</strong>.</li>
 </ul>
-<p><strong>Biološko vprašanje vaje:</strong> ali so podatki orlov belorepcev (<em>Haliaeetus albicilla</em>) dovolj kakovostni, da lahko primerjamo otoške in celinske ter historične in sodobne populacije? Katere osebke in SNP-je moramo izločiti in zakaj?</p>
+<p><strong>Biološko vprašanje vaje:</strong> ali so podatki orlov belorepcev (<em>Haliaeetus albicilla</em>) dovolj kakovostni, da lahko primerjamo otoške in celinske populacije ter populacije pred ~100 leti (muzejski vzorci) in danes? Katere osebke in SNP-je moramo izločiti in zakaj?</p>
 </section>
 <section id="sec-e3-uvod" class="level2">
 <h2 class="anchored" data-anchor-id="sec-e3-uvod">SNP-ji in datoteka VCF</h2>
@@ -691,7 +691,7 @@ Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej
 </tbody>
 </table>
 <p>Oznaka za dvopičjem (<em>tag</em>) je različica programa. Ne uporabljajte oznake <code>latest</code>, ker se s časom spremeni.</p>
-<p><strong>Iz terminala</strong> (WSL, macOS, Linux), v mapi <code>vaja3</code>:</p>
+<p><strong>Iz terminala</strong> (WSL, macOS, Linux), v mapi <code>E3_plink</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">"</span><span class="va">$PWD</span><span class="st">"</span>:/data <span class="at">-w</span> /data quay.io/biocontainers/plink2:2.0.0a.6.9--h9948957_0 plink2 <span class="at">--version</span></span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>--rm</code>: zabojnik se po koncu izbriše,</li>
@@ -728,7 +728,7 @@ Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># primer: frekvence alelov</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">plink_docker</span>(<span class="st">"plink2"</span>, <span class="st">"--bfile"</span>, <span class="st">"rezultati/orel_0_uvoz"</span>, <span class="st">"--freq"</span>, <span class="st">"--out"</span>, <span class="st">"rezultati/frekvence_docker"</span>)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Poti do datotek morajo biti <strong>relativne</strong> (<code>rezultati/...</code>), ker zabojnik vidi samo mapo <code>vaja3</code> (kot <code>/data</code>). PLINK v zabojniku je različica za Linux, tudi na Windowsih in macOS.</p>
+<p>Poti do datotek morajo biti <strong>relativne</strong> (<code>rezultati/...</code>), ker zabojnik vidi samo mapo <code>E3_plink</code> (kot <code>/data</code>). PLINK v zabojniku je različica za Linux, tudi na Windowsih in macOS.</p>
 </div>
 </div>
 </div>
@@ -827,7 +827,7 @@ Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej
 <ol type="1">
 <li><strong>Kromosomi.</strong> PLINK privzeto pozna človeške kromosome 1–22, X, Y, XY in MT. Pri orlu zato potrebujemo <code>--chr-set</code> in <code>--allow-extra-chr</code> (glej <a href="#sec-e3-funkcija" class="quarto-xref"><span>Funkcija plink2()</span></a>).</li>
 <li><strong>Samo trdi genotipi</strong> (<em>hard calls</em>). PLINK privzeto prebere samo <code>GT</code> (<code>0/0</code>, <code>0/1</code>, <code>1/1</code>). Globino (<code>DP</code>), kakovost (<code>GQ</code>) in verjetnosti genotipov (<code>PL</code>, <code>GL</code>) zavrže. Pri nizki pokritosti in stari DNA so prav te informacije potrebne, da ločimo pravi heterozigot od napake. Pri uvozu VCF lahko genotipe z nizko globino ali kakovostjo označimo kot manjkajoče (<code>--vcf-min-dp</code>, <code>--vcf-min-gq</code>), v naboru PLINK pa teh vrednosti ni več.</li>
-<li><strong>Samo variabilna mesta.</strong> V <code>.bim</code> so samo SNP-ji, nevariabilnih mest ni. Za <strong>π na bazni par</strong> zato potrebujemo še število nevariabilnih mest, ki so bila uspešno genotipizirana. <strong>SFS in Tajimov D</strong> popačijo predvsem filtri, ki odstranijo redke alele (MAF), in LD pruning (vaja 4). PCA, F<sub>ST</sub> ter H<sub>o</sub> in H<sub>e</sub> na SNP lahko izračunamo iz samih SNP-jev.</li>
+<li><strong>Samo variabilna mesta.</strong> V <code>.bim</code> so samo SNP-ji, nevariabilnih mest ni. Za <strong>π na bazni par</strong> zato potrebujemo še število nevariabilnih mest, ki so bila uspešno genotipizirana. <strong>SFS in Tajima D</strong> popačijo predvsem filtri, ki odstranijo redke alele (MAF), in LD pruning (vaja 4). PCA, F<sub>ST</sub> ter H<sub>o</sub> in H<sub>e</sub> na SNP lahko izračunamo iz samih SNP-jev.</li>
 <li><strong>Privzete vrednosti</strong> parametrov so umerjene na človeške čipe (npr. pri <code>--homozyg</code> in <code>--indep-pairwise</code>).</li>
 </ol>
 <p><strong>Zakaj potem PLINK?</strong> Je zelo <strong>hiter</strong> (milijone SNP-jev obdela v nekaj sekundah), njegove formate berejo skoraj vsi programi, rezultate pa lahko primerjamo z veliko objavljenimi študijami. Naši podatki so iz sekvenciranja celih genomov s filtri <code>DP ≥ 8</code> in <code>GQ ≥ 20</code>, zato so genotipi dovolj zanesljivi. Pri svojem projektu vedno preverite, ali je PLINK primeren za vaše podatke.</p>
@@ -1238,7 +1238,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 </section>
 <section id="sec-e3-podatki" class="level2">
 <h2 class="anchored" data-anchor-id="sec-e3-podatki">Podatki: orel belorepec</h2>
-<p>Uporabljamo podatke iz članka Hansen et al.&nbsp;(2023), <em>Molecular Ecology</em>: celi genomi (WGS) 92 orlov belorepcev z Islandije (IS), Grenlandije (GL), Norveške (NO), Danske (DK), Estonije (ES) in en vzorec iz Turčije (TU). Del vzorcev je <strong>sodobnih</strong> (Con, po letu 1990), del pa <strong>historičnih</strong> (His, muzejski primerki iz obdobja ~1880–1950).</p>
+<p>Uporabljamo podatke iz članka Hansen et al.&nbsp;(2023), <em>Molecular Ecology</em>: celi genomi (WGS) 92 orlov belorepcev z Islandije (IS), Grenlandije (GL), Norveške (NO), Danske (DK), Estonije (ES) in en vzorec iz Turčije (TU). Del vzorcev je <strong>današnjih</strong> (Con, po letu 1990), del pa <strong>muzejskih</strong> (His, iz obdobja ~1880–1950).</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1263,22 +1263,24 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Opomba</span>Historični vzorci (stara DNA)
+<span class="screen-reader-only">Opomba</span>Muzejski vzorci (stara DNA)
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Del orlov so muzejski primerki, stari približno 100 let. DNA takih vzorcev je razgrajena, zato:</p>
 <ol type="1">
-<li>imajo historični vzorci <strong>več manjkajočih genotipov</strong> (to bomo videli v <a href="#sec-e3-manjkajoci" class="quarto-xref"><span>Filter 1: osebki z veliko manjkajočimi podatki (--mind)</span></a>),</li>
+<li>imajo muzejski vzorci <strong>več manjkajočih genotipov</strong> (to bomo videli v <a href="#sec-e3-manjkajoci" class="quarto-xref"><span>Filter 1: osebki z veliko manjkajočimi podatki (--mind)</span></a>),</li>
 <li>lahko <strong>poškodbe DNA</strong> povzročijo napačne genotipe in lažne variante,</li>
-<li>razlike med historičnimi in sodobnimi vzorci razlagamo <strong>previdno</strong>, ker se lahko prepletajo biološki in tehnični vzroki.</li>
+<li>razlike med muzejskimi in današnjimi vzorci razlagamo <strong>previdno</strong>, ker se lahko prepletajo biološki in tehnični vzroki.</li>
 </ol>
-<p>Kaj se z DNA zgodi po smrti, kako poškodbe prepoznamo in kaj pokažejo naši podatki, si preberite v dodatku <a href="../E3/E3_stara_dna.html">Posebnosti historičnih vzorcev (stara DNA)</a>.</p>
+<p>Kaj se z DNA zgodi po smrti, kako poškodbe prepoznamo in kaj pokažejo naši podatki, si preberite v dodatku <a href="../E3/E3_stara_dna.html">Posebnosti muzejskih vzorcev (stara DNA)</a>.</p>
 </div>
 </div>
 <section id="mape-in-poti" class="level3">
 <h3 class="anchored" data-anchor-id="mape-in-poti">Mape in poti</h3>
-<p>Z GitHuba prenesite <a href="https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_vaja3_podatki.zip">E3_vaja3_podatki.zip</a> (100 MB) in ga razpakirajte. Dobite mapo <code>vaja3</code> z mapo <code>podatki</code>. V mapo <code>podatki</code> dodajte še <code>plink.exe</code> in <code>plink2.exe</code>. Nato v RStudiu v mapi <code>vaja3</code> ustvarite <strong>svojo</strong> datoteko Quarto (<em>File → New File → Quarto Document</em>), jo shranite kot <code>E3_plink.qmd</code> in vanjo po korakih pišete kodo iz teh navodil. Glava datoteke (YAML) naj bo takšna; <code>df-print: kable</code> poskrbi, da se tabele v HTML izpišejo pregledno:</p>
+<p>Vajo 3 delamo v mapi <code>E3_plink</code> svojega repozitorija <code>EPG-2026-priimek</code> (vaja 1).</p>
+<p>Z GitHuba prenesite <a href="https://github.com/UrskaGeric/EPG/releases/download/podatki-E3/E3_plink_podatki.zip">E3_plink_podatki.zip</a> (100 MB) in ga razpakirajte v <strong>glavno mapo repozitorija</strong> <code>EPG-2026-priimek</code>. ZIP vsebuje mapo <code>E3_plink</code> z mapo <code>podatki</code>, zato se podatki sami znajdejo v mapi vaje 3. Na Windows kliknite ZIP z desno tipko → <em>Extract All</em> → <em>Browse</em> in izberite mapo <code>EPG-2026-priimek</code>. Pot na koncu <strong>ne sme</strong> biti <code>...\E3_plink_podatki</code> (Windows sicer naredi še eno mapo z imenom ZIP-a). V mapo <code>podatki</code> dodajte še <code>plink.exe</code> in <code>plink2.exe</code>.</p>
+<p>Nato v RStudiu odprite svoj projekt <code>EPG-2026-priimek</code>, v mapi <code>E3_plink</code> ustvarite <strong>svojo</strong> datoteko Quarto (<em>File → New File → Quarto Document</em>), jo shranite kot <code>E3_plink.qmd</code> in vanjo po korakih pišete kodo iz teh navodil. Glava datoteke (YAML) naj bo takšna; <code>df-print: kable</code> poskrbi, da se tabele v HTML izpišejo pregledno:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Vaja 3: PLINK"</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Ime Priimek"</span></span>
@@ -1287,15 +1289,17 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">df-print</span><span class="kw">:</span><span class="at"> kable</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Struktura mora biti:</p>
-<pre class="text"><code>vaja3/
-├── E3_plink.qmd             # vaša datoteka (napišete jo sami)
-├── podatki/
-│   ├── eagle.vcf.gz          # genotipi (VCF, stisnjen)
-│   ├── eagle_metadata.csv    # en osebek na vrstico
-│   ├── chromosoms_eagle.csv  # imena kromosomov
-│   ├── plink.exe             # PLINK 1.9 (macOS/Linux: plink)
-│   └── plink2.exe            # PLINK 2 (macOS/Linux: plink2)
-└── rezultati/                # sem PLINK piše (ustvari se sam)</code></pre>
+<pre class="text"><code>EPG-2026-priimek/
+└── E3_plink/
+    ├── E3_plink.qmd              # vaša datoteka (napišete jo sami)
+    ├── podatki/                  # ni na GitHubu (.gitignore)
+    │   ├── eagle.vcf.gz          # genotipi (VCF, stisnjen)
+    │   ├── eagle_metadata.csv    # en osebek na vrstico
+    │   ├── chromosoms_eagle.csv  # imena kromosomov
+    │   ├── plink.exe             # PLINK 1.9 (macOS/Linux: plink)
+    │   └── plink2.exe            # PLINK 2 (macOS/Linux: plink2)
+    └── rezultati/                # sem PLINK piše (ustvari se sam; ni na GitHubu)</code></pre>
+<p>Mapi <code>podatki</code> in <code>rezultati</code> morata biti v <code>.gitignore</code> (vaja 1). Če tam še nista, ju dodajte.</p>
 <p>Vse poti nastavimo <strong>enkrat, na začetku</strong>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># naložimo paket tidyverse (branje tabel, urejanje podatkov in grafi)</span></span>
@@ -1363,7 +1367,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">DK =</span> <span class="st">"#E69F00"</span>,</span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Estonija (celina)</span></span>
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">ES =</span> <span class="st">"#CC79A7"</span>,</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Turčija (1 historični vzorec)</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Turčija (1 muzejski vzorec)</span></span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">TU =</span> <span class="st">"#7F7F7F"</span>)</span>
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>barve_drzav</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1378,8 +1382,11 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># preberemo tabelo z opisom vseh orlov (ena vrstica = en osebek)</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(podatki, <span class="st">"eagle_metadata.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo prvih šest vrstic, da vidimo, kateri stolpci so v tabeli</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(meta)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># obdobje poimenujemo po slovensko: His = muzejski, Con = današnji vzorci</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>meta<span class="sc">$</span>obdobje <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(meta<span class="sc">$</span>Time <span class="sc">==</span> <span class="st">"His"</span>, <span class="st">"muzejski"</span>, <span class="st">"današnji"</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo prvih šest vrstic, da vidimo, kateri stolpci so v tabeli</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(meta)</span></code></pre></div><button title="Kopiraj v odložišče" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1400,11 +1407,11 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <col style="width: 6%">
 <col style="width: 2%">
 <col style="width: 8%">
-<col style="width: 6%">
+<col style="width: 5%">
 <col style="width: 10%">
 <col style="width: 3%">
 <col style="width: 3%">
-<col style="width: 6%">
+<col style="width: 5%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1439,7 +1446,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">Faxaflói</td>
 <td style="text-align: left;">2003</td>
@@ -1462,7 +1469,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">Faxaflói</td>
 <td style="text-align: left;">2003</td>
@@ -1485,7 +1492,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">N-Breidafjordur</td>
 <td style="text-align: left;">2003</td>
@@ -1508,7 +1515,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">S-Breidafjordur</td>
 <td style="text-align: left;">2003</td>
@@ -1531,7 +1538,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">Vestfirdir</td>
 <td style="text-align: left;">2003</td>
@@ -1554,7 +1561,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <td style="text-align: left;">Islandija</td>
 <td style="text-align: left;">otok</td>
 <td style="text-align: left;">Con</td>
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: left;">IS_Con</td>
 <td style="text-align: left;">N-Breidafjordur</td>
 <td style="text-align: left;">2003</td>
@@ -1577,7 +1584,7 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># preštejemo osebke za vsako kombinacijo države, otoka/celine in obdobja</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>stevilo <span class="ot">&lt;-</span> <span class="fu">count</span>(meta, CO, otok_celina, obdobje)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># obdobji (historični, sodobni) damo v ločena stolpca; kjer ni osebkov, zapišemo 0</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># obdobji (muzejski, današnji) damo v ločena stolpca; kjer ni osebkov, zapišemo 0</span></span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>stevilo <span class="ot">&lt;-</span> <span class="fu">pivot_wider</span>(stevilo, <span class="at">names_from =</span> obdobje, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>)</span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># izpišemo kot urejeno tabelo</span></span>
@@ -1589,52 +1596,52 @@ Slika&nbsp;5.4: Formati datotek PLINK in pretvorbe med njimi. Modri okvirji so d
 <tr class="header">
 <th style="text-align: left;">CO</th>
 <th style="text-align: left;">otok_celina</th>
-<th style="text-align: right;">historični</th>
-<th style="text-align: right;">sodobni</th>
+<th style="text-align: right;">današnji</th>
+<th style="text-align: right;">muzejski</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">DK</td>
 <td style="text-align: left;">celina</td>
-<td style="text-align: right;">5</td>
 <td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ES</td>
 <td style="text-align: left;">referenca</td>
-<td style="text-align: right;">0</td>
 <td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">GL</td>
 <td style="text-align: left;">otok</td>
-<td style="text-align: right;">8</td>
 <td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">IS</td>
 <td style="text-align: left;">otok</td>
-<td style="text-align: right;">2</td>
 <td style="text-align: right;">25</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NO</td>
 <td style="text-align: left;">celina</td>
-<td style="text-align: right;">13</td>
 <td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TU</td>
 <td style="text-align: left;">referenca</td>
-<td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p><strong>Kako beremo tabelo.</strong> Vsaka vrstica je ena država (<code>CO</code>), stolpca <code>historični</code> in <code>sodobni</code> pa povesta, koliko njenih osebkov je iz posameznega obdobja. Število 0 pomeni, da za to državo in obdobje nimamo nobenega vzorca. Oznako <code>referenca</code> imata ES in TU, ki ju uporabljamo samo za primerjavo.</p>
+<p><strong>Kako beremo tabelo.</strong> Vsaka vrstica je ena država (<code>CO</code>), stolpca <code>muzejski</code> in <code>današnji</code> pa povesta, koliko njenih osebkov je iz posameznega obdobja. Število 0 pomeni, da za to državo in obdobje nimamo nobenega vzorca. Oznako <code>referenca</code> imata ES in TU, ki ju uporabljamo samo za primerjavo.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2258,7 +2265,7 @@ Slika&nbsp;5.5: Število SNP-jev po kromosomih. Daljši kromosomi imajo več SNP
 <td>manjkajoči genotipi po osebkih</td>
 <td><code>--mind</code></td>
 <td>osebke z več manjkajočimi genotipi od meje</td>
-<td><code>--mind 0.8</code> (ohranimo historične vzorce)</td>
+<td><code>--mind 0.8</code> (ohranimo muzejske vzorce)</td>
 </tr>
 <tr class="even">
 <td>manjkajoči genotipi po SNP-jih</td>
@@ -2446,7 +2453,7 @@ Slika&nbsp;5.5: Število SNP-jev po kromosomih. Daljši kromosomi imajo več SNP
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.8</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"#C62828"</span>) <span class="sc">+</span></span>
 <span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># točka za vsak osebek</span></span>
 <span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># historični in sodobni v ločenih panelih</span></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># muzejski in današnji v ločenih panelih</span></span>
 <span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(obdobje <span class="sc">~</span> ., <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">space =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
 <span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># barve držav</span></span>
 <span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> barve_drzav) <span class="sc">+</span></span>
@@ -2469,9 +2476,9 @@ Slika&nbsp;5.6: Delež manjkajočih genotipov po osebkih, urejeno od najmanjšeg
 </div>
 </div>
 </div>
-<p><strong>Kako beremo graf.</strong> Vsaka točka je en osebek, barva je država. Na osi x je delež SNP-jev, pri katerih osebku manjka genotip: bolj ko je točka desno, manj podatkov imamo. Historični in sodobni osebki so v ločenih panelih. Osebke desno od rdeče črtkane črte bomo odstranili.</p>
+<p><strong>Kako beremo graf.</strong> Vsaka točka je en osebek, barva je država. Na osi x je delež SNP-jev, pri katerih osebku manjka genotip: bolj ko je točka desno, manj podatkov imamo. Muzejski in današnji osebki so v ločenih panelih. Osebke desno od rdeče črtkane črte bomo odstranili.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># osebke razdelimo po obdobju (historični, sodobni)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># osebke razdelimo po obdobju (muzejski, današnji)</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>po_obdobjih <span class="ot">&lt;-</span> <span class="fu">group_by</span>(osebki, obdobje)</span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="co"># za vsako obdobje izračunamo povzetek</span></span>
@@ -2504,30 +2511,30 @@ Slika&nbsp;5.6: Delež manjkajočih genotipov po osebkih, urejeno od najmanjšeg
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">historični</td>
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">0.46</td>
-<td style="text-align: right;">0.945</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">6</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sodobni</td>
+<td style="text-align: left;">današnji</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: right;">0.833</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">muzejski</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">0.945</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Historični vzorci (muzejski primerki, prsti nog <em>toepad</em>, ~1900) imajo <strong>veliko več manjkajočih podatkov</strong>. Stara DNA je razgrajena na kratke fragmente, zato je odčitkov manj in na več mestih ni dovolj globine za zanesljiv genotip. Več o tem, kaj se z DNA zgodi po smrti, je v <a href="../E3/E3_stara_dna.html">dodatku o stari DNA</a>.</p>
+<p>Muzejski vzorci (prsti nog <em>toepad</em>, ~1900) imajo <strong>veliko več manjkajočih podatkov</strong>. Stara DNA je razgrajena na kratke fragmente, zato je odčitkov manj in na več mestih ni dovolj globine za zanesljiv genotip. Več o tem, kaj se z DNA zgodi po smrti, je v <a href="../E3/E3_stara_dna.html">dodatku o stari DNA</a>.</p>
 <p>Naši deleži manjkajočih genotipov se ujemajo z vrednostmi v tabeli S1 članka (Hansen et al.&nbsp;2023). To potrdi, da imamo prave podatke in da so metapodatki pravilno povezani z osebki.</p>
 <section id="izbira-meje---mind" class="level4">
 <h4 class="anchored" data-anchor-id="izbira-meje---mind">Izbira meje <code>--mind</code></h4>
-<p>Meja za osebke je kompromis: stroga meja odstrani slabe vzorce, a hkrati lahko izgubimo cele skupine. Tabela za vsako skupino pove, koliko osebkov ostane pri različnih mejah; posebej poglejte historične skupine (<code>_His</code>).</p>
+<p>Meja za osebke je kompromis: stroga meja odstrani slabe vzorce, a hkrati lahko izgubimo cele skupine. Tabela za vsako skupino pove, koliko osebkov ostane pri različnih mejah; posebej poglejte muzejske skupine (<code>_His</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># osebke razdelimo po skupinah (npr. IS_Con, DK_His)</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>po_skupinah <span class="ot">&lt;-</span> <span class="fu">group_by</span>(osebki, skupina)</span>
@@ -2658,8 +2665,8 @@ Slika&nbsp;5.6: Delež manjkajočih genotipov po osebkih, urejeno od najmanjšeg
 </table>
 </div>
 </div>
-<p><strong>Kako beremo tabelo.</strong> Vsaka vrstica je ena skupina. Stolpec <code>vseh</code> je število vseh osebkov v skupini, ostali stolpci pa povedo, koliko jih ostane pri posamezni meji. Primer je skupina <code>NO_His</code> (historični norveški orli): od 13 osebkov pri strogi meji 0,05 ostane samo 1, pri 0,2 ostanejo 3, pri 0,8 pa 9.</p>
-<p>Izberemo <strong><code>--mind 0.8</code></strong>: odstranimo samo osebke, ki imajo več kot 80 % manjkajočih genotipov, in ohranimo večino historičnih vzorcev, ki so ključni za primerjavo historičnih in sodobnih populacij. Pri vsaki nadaljnji analizi pa bomo preverili, ali se osebki z veliko manjkajočimi podatki obnašajo drugače (npr. na PCA v vaji 5).</p>
+<p><strong>Kako beremo tabelo.</strong> Vsaka vrstica je ena skupina. Stolpec <code>vseh</code> je število vseh osebkov v skupini, ostali stolpci pa povedo, koliko jih ostane pri posamezni meji. Primer je skupina <code>NO_His</code> (muzejski norveški orli): od 13 osebkov pri strogi meji 0,05 ostane samo 1, pri 0,2 ostanejo 3, pri 0,8 pa 9.</p>
+<p>Izberemo <strong><code>--mind 0.8</code></strong>: odstranimo samo osebke, ki imajo več kot 80 % manjkajočih genotipov, in ohranimo večino muzejskih vzorcev, ki so ključni za primerjavo populacij pred ~100 leti in danes. Pri vsaki nadaljnji analizi pa bomo preverili, ali se osebki z veliko manjkajočimi podatki obnašajo drugače (npr. na PCA v vaji 5).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># odstranimo osebke z več kot 80 % manjkajočih genotipov</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plink2</span>(</span>
@@ -2737,7 +2744,7 @@ Slika&nbsp;5.6: Delež manjkajočih genotipov po osebkih, urejeno od najmanjšeg
 <ul>
 <li><strong>Zakaj:</strong> osebek skoraj brez genotipov daje nezanesljive ocene.</li>
 <li><strong>Kaj smo naredili:</strong> z <code>--mind 0.8</code> smo odstranili osebke, ki jim manjka več kot 80 % genotipov.</li>
-<li><strong>Rezultat:</strong> 92 → <strong>85 osebkov</strong> (odstranjenih 7, od tega 6 historičnih). SNP-jev je še vedno 209.821. Nabor: <code>orel_1_mind80</code>.</li>
+<li><strong>Rezultat:</strong> 92 → <strong>85 osebkov</strong> (odstranjenih 7, od tega 6 muzejskih). SNP-jev je še vedno 209.821. Nabor: <code>orel_1_mind80</code>.</li>
 </ul>
 </div>
 </div>
@@ -2751,7 +2758,7 @@ Slika&nbsp;5.6: Delež manjkajočih genotipov po osebkih, urejeno od najmanjšeg
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Kaj bi izgubili pri primerjavi historičnih in sodobnih orlov, če bi uporabili mejo <code>--mind 0.2</code>? Pomagajte si s tabelo mej.</p>
+<p>Kaj bi izgubili pri primerjavi muzejskih in današnjih orlov, če bi uporabili mejo <code>--mind 0.2</code>? Pomagajte si s tabelo mej.</p>
 </div>
 </div>
 </section>
@@ -3144,7 +3151,7 @@ Slika&nbsp;5.7: Delež manjkajočih genotipov po SNP-jih (po <code>--mind 0.8</c
 </tr>
 </tbody>
 </table>
-<p>V prvi vrstici izpisa sta osebka obakrat z Islandije, <code>KINSHIP</code> pa je −0,25. KING oceno primerja s heterozigotnostjo <strong>manj heterozigotnega</strong> osebka v paru. A6512 ima najnižjo heterozigotnost med sodobnimi islandskimi orli (10 %, mediana skupine je 14 %), zato so njegove ocene nizke. Negativna vrednost torej ni napaka in ne pomeni »negativne sorodnosti«.</p>
+<p>V prvi vrstici izpisa sta osebka obakrat z Islandije, <code>KINSHIP</code> pa je −0,25. KING oceno primerja s heterozigotnostjo <strong>manj heterozigotnega</strong> osebka v paru. A6512 ima najnižjo heterozigotnost med današnjimi islandskimi orli (10 %, mediana skupine je 14 %), zato so njegove ocene nizke. Negativna vrednost torej ni napaka in ne pomeni »negativne sorodnosti«.</p>
 <p>Izberemo pare nad mejo za sorodnike 1. stopnje in jih označimo:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># obdržimo samo pare s sorodnostjo nad mejo za sorodnike 1. stopnje (0,177)</span></span>
@@ -3508,7 +3515,7 @@ Slika&nbsp;5.8: Porazdelitev MAF v našem naboru (samo variabilna, filtrirana me
 </div>
 </div>
 <p><strong>Kako beremo histogram.</strong> Na osi x je frekvenca redkejšega alela pri vseh 83 orlih skupaj (največ 0,5), višina stolpca pa je število SNP-jev s tako frekvenco. Največ SNP-jev ima MAF okoli 0,05, polovica pa manj kot 0,12.</p>
-<p><strong>To ni porazdelitev frekvenc alelov v naravni populaciji.</strong> V naravi je redkih alelov največ, zato bi moral biti najvišji <strong>prvi</strong> stolpec. Pri nas pa ima MAF pod 0,01 samo 13 SNP-jev. Avtorji filtra MAF niso uporabili, uporabili pa so <code>QUAL ≥ 1000</code>. <code>QUAL</code> se sešteva čez vse osebke, ki imajo alternativni alel, zato ga redek alel, ki ga nosi le nekaj orlov, težko doseže. <strong>Stroga meja <code>QUAL</code> je zato delovala kot skrit filter redkih alelov.</strong> Manj redkih alelov je tudi zaradi LD pruninga. Tudi nabor »brez filtra MAF« zato nima vseh redkih alelov, kar bomo morali upoštevati pri SFS in Tajimovem D v vaji 4.</p>
+<p><strong>To ni porazdelitev frekvenc alelov v naravni populaciji.</strong> V naravi je redkih alelov največ, zato bi moral biti najvišji <strong>prvi</strong> stolpec. Pri nas pa ima MAF pod 0,01 samo 13 SNP-jev. Avtorji filtra MAF niso uporabili, uporabili pa so <code>QUAL ≥ 1000</code>. <code>QUAL</code> se sešteva čez vse osebke, ki imajo alternativni alel, zato ga redek alel, ki ga nosi le nekaj orlov, težko doseže. <strong>Stroga meja <code>QUAL</code> je zato delovala kot skrit filter redkih alelov.</strong> Manj redkih alelov je tudi zaradi LD pruninga. Tudi nabor »brez filtra MAF« zato nima vseh redkih alelov, kar bomo morali upoštevati pri SFS in Tajima D v vaji 4.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3519,7 +3526,7 @@ Slika&nbsp;5.8: Porazdelitev MAF v našem naboru (samo variabilna, filtrirana me
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Katere SNP-je odstrani višja meja? Ali so med njimi lahko aleli, značilni samo za eno majhno skupino (npr. 2 historična islandska orla ali edini vzorec iz Turčije)? Zakaj zato za analize raznolikosti MAF filtra ne uporabimo?</p>
+<p>Katere SNP-je odstrani višja meja? Ali so med njimi lahko aleli, značilni samo za eno majhno skupino (npr. 2 muzejska islandska orla ali edini vzorec iz Turčije)? Zakaj zato za analize raznolikosti MAF filtra ne uporabimo?</p>
 </div>
 </div>
 <p>Filter poženemo v ločen nabor, nabor brez filtra MAF pa ostane nespremenjen:</p>
@@ -3746,13 +3753,13 @@ Slika&nbsp;5.8: Porazdelitev MAF v našem naboru (samo variabilna, filtrirana me
 <section id="wahlundov-učinek" class="level4">
 <h4 class="anchored" data-anchor-id="wahlundov-učinek">Wahlundov učinek</h4>
 <p>Wahlundov učinek nas tu zanima zato, ker odloča o tem, ali smemo uporabiti filter HWE.</p>
-<p>Če združimo več populacij z različnimi frekvencami alelov, opazimo <strong>primanjkljaj heterozigotov</strong>, čeprav je vsaka populacija v ravnovesju. Temu pravimo <strong>Wahlundov učinek</strong> (s simulacijo smo ga spoznali v vaji 2). Na pravih podatkih ga preverimo tako, da HWE izračunamo še posebej za dve sodobni populaciji, Islandijo (<code>IS_Con</code>) in Norveško (<code>NO_Con</code>), in rezultat primerjamo z vsemi orli skupaj. PLINK-u z <code>--keep-fam</code> povemo, katero skupino naj obdrži. Vse tri izračune naredimo na <strong>istih SNP-jih</strong>: SNP, ki je v eni populaciji monomorfen, ostane v izračunu in prispeva H<sub>o</sub> = H<sub>e</sub> = 0. Tako skupine primerjamo na enaki množici lokusov.</p>
+<p>Če združimo več populacij z različnimi frekvencami alelov, opazimo <strong>primanjkljaj heterozigotov</strong>, čeprav je vsaka populacija v ravnovesju. Temu pravimo <strong>Wahlundov učinek</strong> (s simulacijo smo ga spoznali v vaji 2). Na pravih podatkih ga preverimo tako, da HWE izračunamo še posebej za dve današnji populaciji, Islandijo (<code>IS_Con</code>) in Norveško (<code>NO_Con</code>), in rezultat primerjamo z vsemi orli skupaj. PLINK-u z <code>--keep-fam</code> povemo, katero skupino naj obdrži. Vse tri izračune naredimo na <strong>istih SNP-jih</strong>: SNP, ki je v eni populaciji monomorfen, ostane v izračunu in prispeva H<sub>o</sub> = H<sub>e</sub> = 0. Tako skupine primerjamo na enaki množici lokusov.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PLINK-u skupino podamo v datoteki: zapišemo ime skupine za Islandijo in za Norveško</span></span>
 <span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="st">"IS_Con"</span>, <span class="st">"rezultati/skupina_IS_Con.txt"</span>)</span>
 <span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="st">"NO_Con"</span>, <span class="st">"rezultati/skupina_NO_Con.txt"</span>)</span>
 <span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE samo za sodobne islandske orle</span></span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE samo za današnje islandske orle</span></span>
 <span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plink2</span>(</span>
 <span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vhodni nabor</span></span>
 <span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--bfile"</span>, <span class="st">"rezultati/orel_3_brez_podvojenih"</span>,</span>
@@ -3769,7 +3776,7 @@ Slika&nbsp;5.8: Porazdelitev MAF v našem naboru (samo variabilna, filtrirana me
 --keep-fam: 25 samples remaining.
 25 samples (0 females, 0 males, 25 ambiguous; 25 founders) remaining after main</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE samo za sodobne norveške orle</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># test HWE samo za današnje norveške orle</span></span>
 <span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plink2</span>(</span>
 <span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># vhodni nabor</span></span>
 <span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--bfile"</span>, <span class="st">"rezultati/orel_3_brez_podvojenih"</span>,</span>
@@ -3890,10 +3897,10 @@ Slika&nbsp;5.8: Porazdelitev MAF v našem naboru (samo variabilna, filtrirana me
 <div id="fig-e3-hwe" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-hwe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="E3_plink_files/figure-html/fig-e3-hwe-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Slika&nbsp;5.9: Povprečna opažena (Ho) in pričakovana (He) heterozigotnost pri vseh orlih skupaj in znotraj dveh sodobnih populacij. Pri vseh orlih skupaj je Ho precej nižja od He (Wahlundov učinek), znotraj populacij sta si blizu."><img src="E3_plink_files/figure-html/fig-e3-hwe-1.png" class="img-fluid figure-img" width="576"></a>
+<a href="E3_plink_files/figure-html/fig-e3-hwe-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Slika&nbsp;5.9: Povprečna opažena (Ho) in pričakovana (He) heterozigotnost pri vseh orlih skupaj in znotraj dveh današnjih populacij. Pri vseh orlih skupaj je Ho precej nižja od He (Wahlundov učinek), znotraj populacij sta si blizu."><img src="E3_plink_files/figure-html/fig-e3-hwe-1.png" class="img-fluid figure-img" width="576"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-hwe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;5.9: Povprečna opažena (Ho) in pričakovana (He) heterozigotnost pri vseh orlih skupaj in znotraj dveh sodobnih populacij. Pri vseh orlih skupaj je Ho precej nižja od He (Wahlundov učinek), znotraj populacij sta si blizu.
+Slika&nbsp;5.9: Povprečna opažena (Ho) in pričakovana (He) heterozigotnost pri vseh orlih skupaj in znotraj dveh današnjih populacij. Pri vseh orlih skupaj je Ho precej nižja od He (Wahlundov učinek), znotraj populacij sta si blizu.
 </figcaption>
 </figure>
 </div>
@@ -4211,7 +4218,7 @@ Slika&nbsp;5.10: Kaskada filtriranja: število SNP-jev (zgoraj) in osebkov (spod
 </div>
 </div>
 </div>
-<p>Osebke izgubimo pri dveh korakih: filter manjkajočih podatkov (<code>--mind 0.8</code>) odstrani 7 osebkov, od tega 6 historičnih, odstranitev podvojenih vzorcev pa še 2. SNP-je izgubimo predvsem pri uvozu, kjer odstranimo 8.305 variant, ki niso dvoalelni SNP-ji, in pri filtru MAF (24.386), ki pa ga uporabimo samo za nabor za strukturo. <code>--geno 0.2</code> odstrani le 1.243 SNP-jev, ker so avtorji SNP-je z več kot 25 % manjkajočih genotipov odstranili že sami.</p>
+<p>Osebke izgubimo pri dveh korakih: filter manjkajočih podatkov (<code>--mind 0.8</code>) odstrani 7 osebkov, od tega 6 muzejskih, odstranitev podvojenih vzorcev pa še 2. SNP-je izgubimo predvsem pri uvozu, kjer odstranimo 8.305 variant, ki niso dvoalelni SNP-ji, in pri filtru MAF (24.386), ki pa ga uporabimo samo za nabor za strukturo. <code>--geno 0.2</code> odstrani le 1.243 SNP-jev, ker so avtorji SNP-je z več kot 25 % manjkajočih genotipov odstranili že sami.</p>
 <p>Končna nabora shranimo še pod kratkima, preglednima imenoma, ki ju bomo uporabljali v vajah 4–6. Vsak nabor PLINK so tri datoteke (<code>.bed</code>, <code>.bim</code>, <code>.fam</code>), zato vse tri prekopiramo pod novim imenom. <code>TRUE</code> v izpisu pomeni, da je kopiranje uspelo.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="co"># nabor po QC brez filtra MAF prekopiramo pod imenom orel_qc (vse tri datoteke)</span></span>
@@ -4335,11 +4342,11 @@ Slika&nbsp;5.10: Kaskada filtriranja: število SNP-jev (zgoraj) in osebkov (spod
 <h2 class="anchored" data-anchor-id="sec-e3-naloga">Naloge</h2>
 <ol type="1">
 <li>Odgovorite na vprašanja v okvirjih (kratko, v svoji <code>.qmd</code> datoteki), tudi na tabelo v <a href="#sec-e3-razmislite-ld" class="quarto-xref"><span>Razmislite: kje se pozna LD pruning?</span></a>.</li>
-<li>Ponovite kaskado s strožjo mejo <code>--mind 0.5</code>. Koliko osebkov in katere skupine izgubite? Ali bi s tem naborom še lahko odgovorili na vprašanje o historičnih in sodobnih populacijah?</li>
+<li>Ponovite kaskado s strožjo mejo <code>--mind 0.5</code>. Koliko osebkov in katere skupine izgubite? Ali bi s tem naborom še lahko odgovorili na vprašanje o populacijah pred ~100 leti in danes?</li>
 <li>Izračunajte HWE še za <code>GL_Con</code> in <code>DK_Con</code>. Ali so rezultati podobni kot pri <code>IS_Con</code> in <code>NO_Con</code>? Zakaj je pri manjših skupinah odstopanj manj? (Namig: moč testa.)</li>
 <li>V članku Hansen et al.&nbsp;(2023) poiščite, ali so preverjali sorodnost. Ali se naš rezultat ujema z njihovim?</li>
 <li><strong>Za hitrejše:</strong> metapodatke vedno preverimo s podatki. Avtorji so delež manjkajočih genotipov objavili v stolpcu <code>Frac._missing_SNPs</code> (vrednosti od 0 do 945). V kateri enoti je zapisan? Z enim ukazom preverite, ali se pri vseh osebkih ujema z našim <code>f_miss</code> na 0,01 natančno.</li>
-<li>Svojo datoteko <code>E3_plink.qmd</code> iz mape <code>vaja3</code> kopirajte v mapo <code>E3_plink</code> svojega repozitorija <code>EPG-2026-priimek</code> (vaja 1), naredite <code>commit</code> in <code>push</code>. Map <code>podatki</code> in <code>rezultati</code> ne nalagajte.</li>
+<li>Naredite <code>commit</code> in <code>push</code> svoje datoteke <code>E3_plink.qmd</code>. Pred tem z <code>git status</code> preverite, da med spremembami ni map <code>podatki</code> in <code>rezultati</code>.</li>
 </ol>
 </section>
 <section id="literatura" class="level2 unnumbered">
