@@ -17,7 +17,8 @@ V tem repozitoriju je spletna knjiga z navodili za vaje pri predmetu Evolucijska
 | 3 | [SNP-podatki, kontrola kakovosti in priprava genotipov s PLINK-om](https://urskageric.github.io/EPG/E3/E3_plink.html) | |
 | 3 | [Dodatek: posebnosti muzejskih vzorcev (stara DNA)](https://urskageric.github.io/EPG/E3/E3_stara_dna.html) | |
 | 4 | [Genetska raznolikost](https://urskageric.github.io/EPG/E4/E4_raznolikost.html) | |
-| 5 | Populacijska struktura in diferenciacija v prostoru | (kmalu) |
+| 5 | [Populacijska struktura in diferenciacija v prostoru](https://urskageric.github.io/EPG/E5/E5_struktura.html) | [podatki](https://github.com/UrskaGeric/EPG/releases/tag/podatki-E5) |
+| 5 | [Dodatek: matematično ozadje metod za strukturo populacij](https://urskageric.github.io/EPG/E5/E5_matematika.html) | |
 | 6 | Sorodnost, inbriding, ROH in efektivna velikost | (kmalu) |
 
 ### Podatki (datoteka VCF s SNP-ji)
@@ -42,6 +43,7 @@ EPG/
 ├── E2/                  # vaja 2: modeli in simulacije
 ├── E3/                  # vaja 3: PLINK in kontrola kakovosti; stara DNA
 ├── E4/                  # vaja 4: genetska raznolikost
+├── E5/                  # vaja 5: populacijska struktura; dodatek (matematično ozadje)
 ├── literatura/          # članki (PDF, prosto dostopni)
 ├── images/              # naslovnice knjig na strani Literatura
 ├── site_libs/           # tehnične datoteke knjige (meni, videz)

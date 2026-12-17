@@ -236,6 +236,16 @@ window.Quarto = {
   <a href="../E4/E4_raznolikost.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 4: Genetska raznolikost</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E5/E5_struktura.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Vaja 5: Populacijska struktura in diferenciacija</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../E5/E5_matematika.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dodatek k vaji 5: matematično ozadje metod za strukturo populacij</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -614,14 +624,14 @@ window.Quarto = {
 </section>
 <section id="sec-e3-cevovod" class="level3">
 <h3 class="anchored" data-anchor-id="sec-e3-cevovod">Od odčitkov do nabora SNP-jev</h3>
-<p>Shema prikazuje korake od odčitkov do končnega, združenega in filtriranega VCF. Po osnovnem QC in preverjanju sorodnosti se pot razcepi na nabor <strong>brez filtra MAF in LD čiščenja</strong> in nabor <strong>po filtru MAF in LD čiščenju</strong>, ker različne analize potrebujejo različne nabore. Za raznolikost (H<sub>e</sub>, π, SFS) potrebujemo tudi redke alele, zato MAF tam ne filtriramo; filter uporabimo za analize strukture (PCA, ADMIXTURE).</p>
+<p>Shema prikazuje korake od odčitkov do končnega, združenega in filtriranega VCF. Po osnovnem QC in preverjanju sorodnosti se pot razcepi na nabor <strong>brez filtra MAF in filtra LD</strong> in nabor <strong>po filtru MAF in filtru LD</strong>, ker različne analize potrebujejo različne nabore. Za raznolikost (H<sub>e</sub>, π, SFS) potrebujemo tudi redke alele, zato MAF tam ne filtriramo; filter uporabimo za analize strukture (PCA, ADMIXTURE).</p>
 <div id="fig-e3-pipeline" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-e3-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/snp_pipeline_SL.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej vaji začnemo v stolpcu 3: osnovni QC in sorodnost, nato se pot razcepi na nabor brez filtra MAF in LD čiščenja in nabor po filtru MAF in LD čiščenju. Kliknite na sliko za povečavo."><img src="images/snp_pipeline_SL.png" class="img-fluid figure-img"></a>
+<a href="images/snp_pipeline_SL.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej vaji začnemo v stolpcu 3: osnovni QC in sorodnost, nato se pot razcepi na nabor brez filtra MAF in filtra LD in nabor po filtru MAF in filtru LD. Kliknite na sliko za povečavo."><img src="images/snp_pipeline_SL.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-e3-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej vaji začnemo v stolpcu 3: osnovni QC in sorodnost, nato se pot razcepi na nabor brez filtra MAF in LD čiščenja in nabor po filtru MAF in LD čiščenju. Kliknite na sliko za povečavo.
+Slika&nbsp;5.1: Koraki analize SNP-jev od odčitkov do končnega nabora. Pri tej vaji začnemo v stolpcu 3: osnovni QC in sorodnost, nato se pot razcepi na nabor brez filtra MAF in filtra LD in nabor po filtru MAF in filtru LD. Kliknite na sliko za povečavo.
 </figcaption>
 </figure>
 </div>
@@ -3982,7 +3992,7 @@ Slika&nbsp;5.9: Povprečna opažena (Ho) in pričakovana (He) heterozigotnost pr
 </div>
 <section id="sec-e3-razmislite-ld" class="level3">
 <h3 class="anchored" data-anchor-id="sec-e3-razmislite-ld">Razmislite: kje se pozna LD pruning?</h3>
-<p>Shema (<a href="#fig-e3-pipeline" class="quarto-xref">Slika&nbsp;<span>5.1</span></a>) se po osnovnem QC in sorodnosti razcepi na dva nabora: <strong>brez</strong> filtra MAF in LD čiščenja ter <strong>po</strong> njima. Filter MAF smo uporabili sami (<a href="#sec-e3-maf" class="quarto-xref"><span>Filter 4: redki aleli (--maf), samo za analize strukture</span></a>), zato imamo nabor brez njega in z njim. LD čiščenje pa so naredili že avtorji, zato nabora brez LD čiščenja nimamo. Preden jih uporabimo za analize v vajah 4–6, premislite, kje bo to vplivalo na rezultat.</p>
+<p>Shema (<a href="#fig-e3-pipeline" class="quarto-xref">Slika&nbsp;<span>5.1</span></a>) se po osnovnem QC in sorodnosti razcepi na dva nabora: <strong>brez</strong> filtra MAF in filtra LD ter <strong>po</strong> njima. Filter MAF smo uporabili sami (<a href="#sec-e3-maf" class="quarto-xref"><span>Filter 4: redki aleli (--maf), samo za analize strukture</span></a>), zato imamo nabor brez njega in z njim. Filtriranje LD pa so naredili že avtorji, zato nabora brez filtra LD nimamo. Preden jih uporabimo za analize v vajah 4–6, premislite, kje bo to vplivalo na rezultat.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
